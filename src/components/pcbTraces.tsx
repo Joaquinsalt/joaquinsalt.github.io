@@ -1,236 +1,433 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-/*
-  PCB background for the home page.
+/* ==========================================================================
+   PCB TRACES  (the circuit lines behind the home page)
+   ==========================================================================
 
-  It measures where the photo, cards and chips are, then routes traces
-  between them (45° bends like a real board), so the traces plug into the
-  gold pins on the Featured work chips. Gold pulses run along each trace and
-  each via lights up as a pulse passes it.
+   HOW TO READ / EDIT THIS FILE
+   ----------------------------
+   1. Every trace is one { ... } block in the TRACES list below.
+      Delete a block and that trace is gone. Nothing else depends on it.
 
-  Hidden under 900px wide; the mobile layout keeps its own single trace.
-*/
+   2. A trace starts at a point, then you tell it which way to go:
+
+        trace(p.photo.centerX, p.photo.bottom)   start under the photo
+          .downTo(p.curious.top)                 go down until the Curious card
+          .rightTo(500)                          go right until x = 500
+          .down(40)                              go down 40 px
+          .via()                                 put a via (gold ring) here
+
+      Corners get the 45° bend automatically.
+
+   3. Numbers are pixels.
+        x = distance from the LEFT edge of the page   (bigger = further right)
+        y = distance from the TOP of the page         (bigger = further down)
+
+   4. "p" holds the live position of things on the page (see ELEMENTS).
+      Each one has: left, right, top, bottom, centerX, centerY, width, height,
+      plus textRight / textMiddle (where its text ends), and for chips
+      leftPin(1-4) / rightPin(1-4) (pins counted top to bottom).
+      They're measured live, so the traces stay attached at any window size.
+
+   5. If a trace can't be drawn (for example an element was renamed), it is
+      skipped and a warning shows in the browser console. The rest still draw.
+
+   What the  d="M940 89 L787 89 L771 105"  text in the browser means
+   (you never type it by hand, this file makes it for you):
+        M940 89  = Move the pen to x=940, y=89
+        L787 89  = draw a Line to x=787, y=89
+   ========================================================================== */
+
+/* ---------- Settings ---------- */
+
+const BEND = 16 // size of the 45° corners (px)
+const SIDE_GAP = 36 // how far outside the main column the side traces run (px)
+const PULSE_SPEED = 240 // how fast the gold pulse moves (px per second)
+const PULSE_LENGTH = 34 // length of the gold pulse (px)
+const VIA_SIZE = 6 // radius of a via ring (px)
+
+/* ---------- Things on the page that traces can attach to ----------
+   name: [CSS selector, which match on the page (0 = first, 1 = second...)] */
+
+const ELEMENTS = {
+  content: ['.hero', 0], // the main column (use its left / right edges)
+  photo: ['.photo', 0],
+  name: ['.hero h1', 0],
+  subtitle: ['.hero .subtitle', 0],
+  buttons: ['.hero .buttons', 0],
+  collaborative: ['.word-card', 0],
+  resourceful: ['.word-card', 1],
+  curious: ['.word-card', 2],
+  aboutSection: ['.about-goals', 0],
+  whoIAm: ['.overview', 0],
+  goals: ['.goals', 0],
+  featured: ['.featured', 0],
+  chipU1: ['.chip', 0],
+  chipU2: ['.chip', 1],
+  chipU3: ['.chip', 2],
+} as const
+
+/* ---------- The traces ----------
+   startDelay = seconds before its first pulse
+   every      = seconds between pulses */
+
+const TRACES: TraceDef[] = [
+  /* --- Right-hand line: photo -> Curious card -> goals card --- */
+  {
+    name: 'Photo down into the Curious card',
+    startDelay: 0.6,
+    every: 6,
+    draw: (p) => trace(p.photo.centerX, p.photo.bottom).downTo(p.curious.top),
+  },
+  {
+    name: 'Curious card down into the goals card',
+    startDelay: 0.9,
+    every: 6,
+    draw: (p) => trace(p.photo.centerX, p.curious.bottom).downTo(p.goals.top),
+  },
+
+  /* --- Hero: from the left side of the photo ring into the space beside the text --- */
+  {
+    name: 'Photo ring to a via after the name',
+    startDelay: 1.4,
+    every: 5,
+    draw: (p) => {
+      const y = p.name.textMiddle
+      const end = p.name.textRight + 44
+      const start = p.photo.ringLeftAt(y - BEND)
+      return trace(start).leftTo((start[0] + end) / 2).downLeft(BEND).leftTo(end).via()
+    },
+  },
+  {
+    name: 'Photo ring to a via after the subtitle',
+    startDelay: 2.5,
+    every: 5.6,
+    draw: (p) => {
+      const y = p.subtitle.textMiddle
+      const end = p.subtitle.textRight + 40
+      const start = p.photo.ringLeftAt(y + BEND)
+      return trace(start).leftTo((start[0] + end) / 2).upLeft(BEND).leftTo(end).via()
+    },
+  },
+  {
+    name: 'Photo ring to a via right of the buttons',
+    startDelay: 3.6,
+    every: 6.2,
+    draw: (p) => {
+      const y = p.buttons.textMiddle
+      const end = p.buttons.textRight + 170
+      const start = p.photo.ringLeftAt(y + BEND)
+      return trace(start).leftTo((start[0] + end) / 2).upLeft(BEND).leftTo(end).via()
+    },
+  },
+
+  /* --- Long trace through the gaps around "Who I am", into chip U1 --- */
+  {
+    name: 'Left side -> under the cards -> between columns -> above Featured -> chip U1',
+    startDelay: 0.5,
+    every: 9,
+    draw: (p) =>
+      trace(p.gap.leftSide, p.content.centerY)
+        .via()
+        .downTo(p.gap.underCards)
+        .rightTo(p.gap.betweenColumns)
+        .downTo(p.gap.aboveFeatured)
+        .leftTo(p.gap.leftSide)
+        .downTo(p.chipU1.leftPin(1)[1])
+        .rightTo(p.chipU1.leftPin(1)[0]),
+  },
+
+  /* --- Chip U3 up the right side and into the bottom of the goals card --- */
+  {
+    name: 'Chip U3 -> right side -> above Featured -> goals card',
+    startDelay: 2.5,
+    every: 7,
+    draw: (p) =>
+      trace(p.chipU3.rightPin(1))
+        .rightTo(p.gap.rightSide)
+        .upTo(p.gap.aboveFeatured)
+        .leftTo(p.goals.centerX)
+        .upTo(p.goals.bottom),
+  },
+
+  /* --- Short traces ending in vias --- */
+  {
+    name: 'Curious card right side to a via',
+    startDelay: 2.2,
+    every: 5.4,
+    draw: (p) => trace(p.curious.right, p.curious.centerY).rightTo(p.gap.rightSide).down(34).via(),
+  },
+  {
+    name: 'Goals card bottom-left to a via',
+    startDelay: 2.4,
+    every: 5.2,
+    draw: (p) => trace(p.goals.left + p.goals.width * 0.2, p.goals.bottom).down(22).downLeft(BEND).down(14).via(),
+  },
+  {
+    name: 'Goals card bottom-right to a via',
+    startDelay: 3.4,
+    every: 5.6,
+    draw: (p) => trace(p.goals.right - p.goals.width * 0.2, p.goals.bottom).down(22).downRight(BEND).down(14).via(),
+  },
+  {
+    name: 'Chip U1 pin 3 out to a via',
+    startDelay: 1,
+    every: 4.6,
+    draw: (p) => trace(p.chipU1.leftPin(3)).left(14).downLeft(BEND).via(),
+  },
+  {
+    name: 'Chip U3 pin 3 out to a via',
+    startDelay: 1.6,
+    every: 4.8,
+    draw: (p) => trace(p.chipU3.rightPin(3)).right(14).downRight(BEND).via(),
+  },
+]
+
+/* ==========================================================================
+   You shouldn't need to edit anything below this line.
+   ========================================================================== */
 
 type Pt = [number, number]
-type Trace = {
-  id: string
-  pts: Pt[]
-  vias: number[] // indexes into pts that get a via ring
-  delay: number // seconds before the first pulse
-  period: number // seconds between pulses
+type Dir = 'up' | 'down' | 'left' | 'right'
+type Via = { at: Pt; distance: number }
+
+type Box = {
+  left: number
+  right: number
+  top: number
+  bottom: number
+  width: number
+  height: number
+  centerX: number
+  centerY: number
+  textRight: number // x where the text inside it ends
+  textMiddle: number // y of the middle of that text
+  leftPin: (n: number) => Pt // chips: pin 1-4 on the left, top to bottom
+  rightPin: (n: number) => Pt // chips: pin 1-4 on the right
+  ringLeftAt: (y: number) => Pt // round photo: point on the left of the circle at height y
 }
 
-const SPEED = 240 // px per second
-const PULSE = 34 // pulse length in px
-const BEND = 16 // size of the 45° chamfer
-
-const segLen = (a: Pt, b: Pt) => Math.hypot(b[0] - a[0], b[1] - a[1])
-const lengthTo = (pts: Pt[], i: number) => {
-  let d = 0
-  for (let k = 1; k <= i; k++) d += segLen(pts[k - 1], pts[k])
-  return d
-}
-const toD = (pts: Pt[]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ')
-
-function rel(el: Element | null, base: DOMRect) {
-  if (!el) return null
-  const r = el.getBoundingClientRect()
-  return { left: r.left - base.left, right: r.right - base.left, top: r.top - base.top, bottom: r.bottom - base.top, width: r.width, height: r.height }
+type Gaps = {
+  leftSide: number // x: a lane just left of the main column
+  rightSide: number // x: a lane just right of the main column
+  underCards: number // y: the gap under the three word cards
+  aboveFeatured: number // y: the gap above "Featured work"
+  betweenColumns: number // x: the gap between "Who I am" and the goals card
 }
 
-/* Centre of each of the 4 pins drawn by .chip::before / ::after in index.css */
-const pinYs = (c: { top: number; height: number }) =>
-  [0, 1, 2, 3].map((k) => c.top + 18 + ((k + 0.5) * (c.height - 36)) / 4)
+type Page = Record<keyof typeof ELEMENTS, Box> & { width: number; height: number; gap: Gaps }
 
-function buildTraces(board: HTMLElement): { w: number; h: number; traces: Trace[] } {
-  const base = board.getBoundingClientRect()
-  const w = base.width
-  const h = base.height
-  const q = (s: string) => rel(board.querySelector(s), base)
-  const hero = q('.hero')
-  const photo = q('.photo')
-  const goals = q('.goals')
-  const cards = [...board.querySelectorAll('.word-card')].map((e) => rel(e, base)!)
-  const chips = [...board.querySelectorAll('.chip')].map((e) => rel(e, base)!)
-  if (!hero || chips.length < 3) return { w, h, traces: [] }
+type TraceDef = { name: string; startDelay: number; every: number; draw: (p: Page) => Trace }
 
-  const traces: Trace[] = []
-  const add = (id: string, pts: Pt[], vias: number[] = [], delay = 0, period = 5) =>
-    traces.push({ id, pts, vias, delay, period })
+type Drawn = { name: string; points: Pt[]; vias: Via[]; length: number; startDelay: number; every: number }
 
-  const [c0, , c2] = chips
+const STEP: Record<Dir, Pt> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }
+const dist = (a: Pt, b: Pt) => Math.hypot(b[0] - a[0], b[1] - a[1])
+const pathLength = (pts: Pt[]) => pts.reduce((sum, pt, i) => (i ? sum + dist(pts[i - 1], pt) : 0), 0)
+const toSvgPath = (pts: Pt[]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ')
 
-  /* Photo -> "Curious" card -> goals card, through the gaps between sections.
-     The pulses are chained so one spark runs the whole way down. */
-  const card3 = cards[2]
-  if (photo && card3 && goals) {
-    const sx = photo.left + photo.width / 2
-    if (sx > card3.left + 20 && sx < card3.right - 20 && sx > goals.left + 20 && sx < goals.right - 20) {
-      let t = 0.6
-      const seg = (id: string, pts: Pt[]) => {
-        add(id, pts, [], t, 6)
-        t += lengthTo(pts, pts.length - 1) / SPEED
-      }
-      seg('s0', [[sx, photo.bottom - 2], [sx, card3.top]])
-      seg('s1', [[sx, card3.bottom], [sx, goals.top]])
-    }
+/* The pen that draws one trace. Each move adds to the line; corners get a 45° bend. */
+class Trace {
+  points: Pt[]
+  vias: Via[] = []
+  private dir: Dir | null = null // direction of the current straight run
+  private runLength = 0 // length of the current straight run
+  private usedAtStart = 0 // part of the run already used by the bend before it
 
-    /* Two short traces out of the bottom of the goals card, each ending in a via. */
-    const gy = goals.bottom
-    const xa = goals.left + goals.width * 0.2
-    const xb = goals.right - goals.width * 0.2
-    add('g0', [[xa, gy], [xa, gy + 22], [xa - BEND, gy + 22 + BEND], [xa - BEND, gy + 52]], [3], 2.4, 5.2)
-    add('g1', [[xb, gy], [xb, gy + 22], [xb + BEND, gy + 22 + BEND], [xb + BEND, gy + 52]], [3], 3.4, 5.6)
+  constructor(start: Pt) {
+    this.points = [[start[0], start[1]]]
   }
 
-  /* Hero: traces leave the left side of the photo ring and run into the
-     open space beside the name, subtitle and buttons, each ending in a via. */
-  if (photo) {
-    const textRight = (sel: string) => {
-      const el = board.querySelector(sel)
-      if (!el) return null
-      const range = document.createRange()
-      range.selectNodeContents(el)
-      const r = range.getBoundingClientRect()
-      return { right: r.right - base.left, mid: (r.top + r.bottom) / 2 - base.top }
-    }
-    const pcx = photo.left + photo.width / 2
-    const pcy = photo.top + photo.height / 2
-    const pr = photo.width / 2
-    const ringX = (y: number) => pcx - Math.sqrt(Math.max(0, pr * pr - (y - pcy) ** 2)) + 3
-    const lines = [
-      { t: textRight('.hero h1'), gap: 44, dir: 1 },
-      { t: textRight('.hero .subtitle'), gap: 40, dir: -1 },
-      { t: textRight('.hero .buttons'), gap: 170, dir: -1 },
-    ]
-    lines.forEach(({ t, gap, dir }, i) => {
-      if (!t) return
-      const yEnd = t.mid
-      const yStart = yEnd + BEND * dir // one 45° step between the ring and the via
-      if (Math.abs(yStart - pcy) > pr * 0.88) return
-      const x0 = ringX(yStart)
-      const xv = t.right + gap
-      const xj = xv + (x0 - xv) * 0.45
-      if (x0 - xv < 70) return
-      add(`h${i}`, [[x0, yStart], [xj + BEND, yStart], [xj, yEnd], [xv, yEnd]], [3], 1.4 + i * 1.1, 5 + i * 0.6)
-    })
+  private get here(): Pt {
+    return this.points[this.points.length - 1]
   }
 
-  /* One continuous trace through the gaps around the "Who I am" section:
-     down the left side, along the gap under the cards, down between the two
-     columns, then left along the gap above Featured work and into chip U1's
-     top pin. A second, separate trace runs from chip U3's top pin up the
-     right side and into the bottom of the goals card. */
-  const about = q('.about-goals')
-  const overview = q('.overview')
-  const featured = q('.featured')
-  const cards1 = cards[0]
-  if (about && overview && featured && goals && cards1) {
-    const ys0 = pinYs(c0)[0]
-    const L = hero.left
-    const R = hero.right
-    const side = L >= 60 && w - R >= 60
-    const lx = L - 36
-    const rx = R + 36
-    const yt = (cards1.bottom + about.top) / 2 // gap under the word cards
-    const yb = (overview.bottom + featured.top) / 2 // gap above Featured work
-    const cx = (overview.right + goals.left) / 2 // gap between the two columns
-    const gm = goals.left + goals.width / 2 // middle of the goals card
-    const B = BEND
-
-    const main: Pt[] = side
-      ? [[lx, hero.top + hero.height * 0.45], [lx, yt - B], [lx + B, yt]]
-      : [[cards1.left + 24, yt]]
-    main.push([cx - B, yt], [cx, yt + B], [cx, yb - B], [cx - B, yb])
-    if (side) {
-      main.push([lx + B, yb], [lx, yb + B], [lx, ys0 - B], [lx + B, ys0], [c0.left - 9, ys0])
-      add('m0', main, [0], 0.5, 9)
+  private go(d: Dir, length: number) {
+    if (!(length > 0.5)) return this // nothing to draw
+    const [sx, sy] = STEP[d]
+    const corner = this.here
+    if (this.dir === d) {
+      // same direction: just make the current run longer
+      this.points[this.points.length - 1] = [corner[0] + sx * length, corner[1] + sy * length]
+      this.runLength += length
+      return this
+    }
+    const turning = this.dir !== null && STEP[this.dir][0] !== -sx && STEP[this.dir][1] !== -sy
+    if (turning) {
+      // cut the corner at 45°
+      const [px, py] = STEP[this.dir!]
+      const c = Math.max(0, Math.min(BEND, this.runLength - this.usedAtStart, length / 2))
+      this.points.pop()
+      this.points.push([corner[0] - px * c, corner[1] - py * c], [corner[0] + sx * c, corner[1] + sy * c])
+      this.usedAtStart = c
     } else {
-      main.push([cards1.left + 24, yb])
-      add('m0', main, [0, main.length - 1], 0.5, 9)
+      this.usedAtStart = 0
     }
+    this.points.push([corner[0] + sx * length, corner[1] + sy * length])
+    this.dir = d
+    this.runLength = length
+    return this
+  }
 
-    const right: Pt[] = side
-      ? [[c2.right + 9, ys0], [rx - B, ys0], [rx, ys0 - B], [rx, yb + B], [rx - B, yb]]
-      : [[goals.right - 10, yb]]
-    right.push([gm + B, yb], [gm, yb - B], [gm, goals.bottom])
-    add('m1', right, side ? [] : [0], 2.5, 7)
+  private diagonal(dx: number, dy: number) {
+    const [x, y] = this.here
+    this.points.push([x + dx, y + dy])
+    this.dir = null
+    return this
+  }
 
-    /* Right side: a short trace out of the "Curious" card into a via. */
-    if (side && card3) {
-      const y = card3.top + card3.height / 2
-      add('k0', [[card3.right, y], [rx - B, y], [rx, y + B], [rx, y + B + 18]], [3], 2.2, 5.4)
+  /* Move a set distance */
+  up(px: number) { return this.go('up', px) }
+  down(px: number) { return this.go('down', px) }
+  left(px: number) { return this.go('left', px) }
+  right(px: number) { return this.go('right', px) }
+
+  /* Move until a set x or y */
+  upTo(y: number) { return this.go('up', this.here[1] - y) }
+  downTo(y: number) { return this.go('down', y - this.here[1]) }
+  leftTo(x: number) { return this.go('left', this.here[0] - x) }
+  rightTo(x: number) { return this.go('right', x - this.here[0]) }
+
+  /* A single 45° step */
+  upLeft(px = BEND) { return this.diagonal(-px, -px) }
+  upRight(px = BEND) { return this.diagonal(px, -px) }
+  downLeft(px = BEND) { return this.diagonal(-px, px) }
+  downRight(px = BEND) { return this.diagonal(px, px) }
+
+  /* Put a via (gold ring) where the pen is now */
+  via() {
+    this.vias.push({ at: [...this.here] as Pt, distance: pathLength(this.points) })
+    this.dir = null // the next move starts fresh from the via, no bend
+    return this
+  }
+}
+
+function trace(x: number | Pt, y?: number) {
+  return new Trace(Array.isArray(x) ? x : [x, y ?? NaN])
+}
+
+/* Measure every element in ELEMENTS, relative to the area the traces cover. */
+function measurePage(board: HTMLElement): Page {
+  const base = board.getBoundingClientRect()
+  const boxes: Partial<Record<keyof typeof ELEMENTS, Box>> = {}
+
+  for (const key of Object.keys(ELEMENTS) as (keyof typeof ELEMENTS)[]) {
+    const [selector, index] = ELEMENTS[key]
+    const el = board.querySelectorAll(selector)[index]
+    if (!el) continue
+    const r = el.getBoundingClientRect()
+    const range = document.createRange()
+    range.selectNodeContents(el)
+    const t = range.getBoundingClientRect()
+    const box = {
+      left: r.left - base.left,
+      right: r.right - base.left,
+      top: r.top - base.top,
+      bottom: r.bottom - base.top,
+      width: r.width,
+      height: r.height,
+      centerX: r.left - base.left + r.width / 2,
+      centerY: r.top - base.top + r.height / 2,
+      textRight: t.right - base.left,
+      textMiddle: (t.top + t.bottom) / 2 - base.top,
+    }
+    // chip pins are drawn by .chip::before/::after in index.css: 4 per side, 18px in from top and bottom
+    const pinY = (n: number) => box.top + 18 + ((n - 0.5) * (box.height - 36)) / 4
+    const radius = box.width / 2
+    boxes[key] = {
+      ...box,
+      leftPin: (n) => [box.left - 9, pinY(n)],
+      rightPin: (n) => [box.right + 9, pinY(n)],
+      ringLeftAt: (y) => [box.centerX - Math.sqrt(Math.max(0, radius ** 2 - (y - box.centerY) ** 2)) + 3, y],
     }
   }
 
-  /* The third pin on each outer chip runs a short way out to a via. */
-  const ys = pinYs(c0)
-  ;[2].forEach((k, i) => {
-    const y = ys[k]
-    const up = k === 1 ? -1 : 1
-    const lx = c0.left - 9
-    add(`pl${k}`, [[lx, y], [lx - 14, y], [lx - 14 - BEND, y + BEND * up]], [2], 1 + i * 1.3, 4.6)
-    const rx = c2.right + 9
-    add(`pr${k}`, [[rx, y], [rx + 14, y], [rx + 14 + BEND, y + BEND * up]], [2], 1.6 + i * 1.3, 4.8)
-  })
-
-  return { w, h, traces }
+  const p = boxes as Page
+  p.width = base.width
+  p.height = base.height
+  // gaps are worked out only when a trace asks for them, so a missing element only affects traces that use it
+  p.gap = {
+    get leftSide() { return Math.max(12, p.content.left - SIDE_GAP) },
+    get rightSide() { return Math.min(base.width - 12, p.content.right + SIDE_GAP) },
+    get underCards() { return (p.collaborative.bottom + p.aboutSection.top) / 2 },
+    get aboveFeatured() { return (p.whoIAm.bottom + p.featured.top) / 2 },
+    get betweenColumns() { return (p.whoIAm.right + p.goals.left) / 2 },
+  }
+  return p
 }
 
-/* Drop it as the first child of the element it should cover (that element needs position: relative). */
+function drawAll(board: HTMLElement) {
+  const page = measurePage(board)
+  const drawn: Drawn[] = []
+  for (const def of TRACES) {
+    try {
+      const t = def.draw(page)
+      if (t.points.length < 2 || t.points.flat().some((n) => !Number.isFinite(n))) throw new Error('bad position')
+      drawn.push({ name: def.name, points: t.points, vias: t.vias, length: pathLength(t.points), startDelay: def.startDelay, every: def.every })
+    } catch {
+      console.warn(`PCB trace skipped: "${def.name}" (an element it uses wasn't found)`)
+    }
+  }
+  return { width: page.width, height: page.height, drawn }
+}
+
+/* Drop <PcbTraces /> as the first child of the element it should cover. */
 export default function PcbTraces() {
-  const [layout, setLayout] = useState<{ w: number; h: number; traces: Trace[] }>({ w: 0, h: 0, traces: [] })
   const svgRef = useRef<SVGSVGElement>(null)
+  const [layout, setLayout] = useState<{ width: number; height: number; drawn: Drawn[] }>({ width: 0, height: 0, drawn: [] })
 
   /* Measure now, and again whenever the page changes size or fonts/images finish loading. */
   useLayoutEffect(() => {
     const board = svgRef.current?.parentElement
     if (!board) return
+    if (getComputedStyle(board).position === 'static') board.style.position = 'relative' // keeps the traces lined up
     let frame = 0
-    const measure = () => {
+    const redraw = () => {
       cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => setLayout(buildTraces(board)))
+      frame = requestAnimationFrame(() => setLayout(drawAll(board)))
     }
-    measure()
-    const ro = new ResizeObserver(measure)
+    redraw()
+    const ro = new ResizeObserver(redraw)
     ro.observe(board)
-    document.fonts?.ready.then(measure)
-    board.querySelectorAll('img').forEach((img) => img.addEventListener('load', measure))
+    window.addEventListener('resize', redraw)
+    document.fonts?.ready.then(redraw)
+    const imgs = board.querySelectorAll('img')
+    imgs.forEach((img) => img.addEventListener('load', redraw))
     return () => {
       cancelAnimationFrame(frame)
       ro.disconnect()
-      board.querySelectorAll('img').forEach((img) => img.removeEventListener('load', measure))
+      window.removeEventListener('resize', redraw)
+      imgs.forEach((img) => img.removeEventListener('load', redraw))
     }
   }, [])
 
-  /* Start the pulses and via flashes once the traces are drawn. */
+  /* Run the gold pulses, and flash each via as a pulse reaches it. */
   useEffect(() => {
     const svg = svgRef.current
     if (!svg || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const anims: Animation[] = []
-    for (const t of layout.traces) {
-      const len = lengthTo(t.pts, t.pts.length - 1)
-      const travel = (len + PULSE) / SPEED
-      const period = Math.max(t.period, travel + 0.4)
-      const end = travel / period
-      svg.querySelectorAll<SVGPathElement>(`[data-pulse="${t.id}"]`).forEach((p) => {
-        p.style.strokeDasharray = `${PULSE} ${len + PULSE * 2}`
-        p.style.opacity = '1'
+    layout.drawn.forEach((t, i) => {
+      const travel = (t.length + PULSE_LENGTH) / PULSE_SPEED
+      const period = Math.max(t.every, travel + 0.4)
+      const timing = { duration: period * 1000, delay: t.startDelay * 1000, iterations: Infinity }
+      svg.querySelectorAll<SVGPathElement>(`[data-pulse="${i}"]`).forEach((el) => {
+        el.style.strokeDasharray = `${PULSE_LENGTH} ${t.length + PULSE_LENGTH * 2}`
+        el.style.opacity = '1'
         anims.push(
-          p.animate(
+          el.animate(
             [
-              { strokeDashoffset: PULSE + 12, offset: 0 },
-              { strokeDashoffset: -len - 12, offset: end },
-              { strokeDashoffset: -len - 12, offset: 1 },
+              { strokeDashoffset: PULSE_LENGTH + 12, offset: 0 },
+              { strokeDashoffset: -t.length - 12, offset: travel / period },
+              { strokeDashoffset: -t.length - 12, offset: 1 },
             ],
-            { duration: period * 1000, delay: t.delay * 1000, iterations: Infinity, fill: 'backwards' },
+            { ...timing, fill: 'backwards' },
           ),
         )
       })
-      t.vias.forEach((i) => {
-        const glow = svg.querySelector<SVGCircleElement>(`[data-glow="${t.id}-${i}"]`)
+      t.vias.forEach((v, j) => {
+        const glow = svg.querySelector(`[data-glow="${i}-${j}"]`)
         if (!glow) return
-        const hit = (lengthTo(t.pts, i) + PULSE / 2) / SPEED / period
+        const hit = Math.min(0.99, (v.distance + PULSE_LENGTH / 2) / PULSE_SPEED / period)
         const a = Math.max(0, hit - 0.06)
         const b = Math.min(1, hit + 0.16)
         anims.push(
@@ -238,41 +435,38 @@ export default function PcbTraces() {
             [
               { opacity: 0, offset: 0 },
               { opacity: 0, offset: a },
-              { opacity: 1, offset: Math.min(hit, b) },
+              { opacity: 1, offset: hit },
               { opacity: 0, offset: b },
               { opacity: 0, offset: 1 },
             ],
-            { duration: period * 1000, delay: t.delay * 1000, iterations: Infinity },
+            timing,
           ),
         )
       })
-    }
+    })
     return () => anims.forEach((a) => a.cancel())
   }, [layout])
 
-  const { w, h, traces } = layout
+  const { width, height, drawn } = layout
   return (
-    <svg ref={svgRef} className="pcb-traces" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true" focusable="false">
+    <svg ref={svgRef} className="pcb-traces" width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
       <g className="pcb-copper">
-        {traces.map((t) => <path key={t.id} d={toD(t.pts)} />)}
+        {drawn.map((t, i) => <path key={i} d={toSvgPath(t.points)} />)}
       </g>
       <g className="pcb-pulse-glow">
-        {traces.map((t) => <path key={t.id} data-pulse={t.id} d={toD(t.pts)} />)}
+        {drawn.map((t, i) => <path key={i} data-pulse={i} d={toSvgPath(t.points)} />)}
       </g>
       <g className="pcb-pulses">
-        {traces.map((t) => <path key={t.id} data-pulse={t.id} d={toD(t.pts)} />)}
+        {drawn.map((t, i) => <path key={i} data-pulse={i} d={toSvgPath(t.points)} />)}
       </g>
       <g className="pcb-vias">
-        {traces.flatMap((t) =>
-          t.vias.map((i) => {
-            const [cx, cy] = t.pts[i]
-            return (
-              <g key={`${t.id}-${i}`}>
-                <circle className="via-ring" cx={cx} cy={cy} r={6} />
-                <circle className="via-glow" data-glow={`${t.id}-${i}`} cx={cx} cy={cy} r={6} />
-              </g>
-            )
-          }),
+        {drawn.flatMap((t, i) =>
+          t.vias.map((v, j) => (
+            <g key={`${i}-${j}`}>
+              <circle className="via-ring" cx={v.at[0]} cy={v.at[1]} r={VIA_SIZE} />
+              <circle className="via-glow" data-glow={`${i}-${j}`} cx={v.at[0]} cy={v.at[1]} r={VIA_SIZE} />
+            </g>
+          )),
         )}
       </g>
     </svg>
