@@ -42,6 +42,7 @@ a {
   background: var(--nav);
   font-family: var(--mono);
   position: relative;
+  z-index: 5;
 }
 
 .brand {
@@ -86,6 +87,103 @@ a {
 .links a.active {
   color: var(--text);
   border-bottom-color: var(--gold-bright);
+}
+
+/* Navbar trace: initials -> behind the name -> via */
+.brand {
+  position: relative;
+}
+
+.brand-line {
+  position: absolute;
+  left: 15px;
+  right: calc(1rem + 7px); /* stops at the via's centre (.brand has 1rem right padding) */
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  background: #2a4b75;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.brand-in {
+  position: absolute;
+  right: calc(100% - 4px);
+  top: 50%;
+  margin-top: -15px;
+  overflow: visible;
+}
+
+.brand-in path {
+  fill: none;
+  stroke: #2a4b75;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand-in .brand-in-pulse {
+  stroke: var(--gold-bright);
+  stroke-dasharray: 14 200;
+  stroke-dashoffset: 14;
+  animation: brand-in 4s linear infinite;
+}
+
+.brand-in .brand-in-pulse + .brand-in-pulse {
+  animation-delay: 1.6s;
+}
+
+@keyframes brand-in {
+  0%   { stroke-dashoffset: 14; }
+  30%  { stroke-dashoffset: -100; }
+  100% { stroke-dashoffset: -100; }
+}
+
+.brand-pulse {
+  position: absolute;
+  top: 0;
+  left: -24px;
+  width: 24px;
+  height: 100%;
+  background: var(--gold-bright);
+  border-radius: 2px;
+  box-shadow: 0 0 6px rgba(240, 180, 41, 0.8);
+  animation: brand-run 4s linear infinite;
+}
+
+.logo,
+.brand-name,
+.brand-via {
+  position: relative;
+  z-index: 1;
+}
+
+.brand-name {
+  text-shadow: 0 0 4px var(--nav), 0 0 4px var(--nav);
+  margin-right: 1.6rem;
+}
+
+.brand-via {
+  flex-shrink: 0;
+  margin-left: -0.6rem;
+}
+
+.brand-via circle {
+  fill: var(--nav);
+  stroke: var(--gold);
+  stroke-width: 2.5;
+  animation: brand-via 4s linear infinite;
+}
+
+@keyframes brand-run {
+  0%   { left: -24px; }
+  45%  { left: 100%; }
+  100% { left: 100%; }
+}
+
+@keyframes brand-via {
+  0%, 38%, 58%, 100% { stroke: var(--gold); filter: none; }
+  45% { stroke: #ffd36b; filter: drop-shadow(0 0 5px rgba(240, 180, 41, 0.9)); }
 }
 
 .menu-btn {
@@ -333,20 +431,67 @@ a {
   margin: 0 auto;
 }
 
-/* ---------- Circuit trace (hidden on desktop) ---------- */
+/* ---------- PCB traces behind the page (desktop) ---------- */
+
+.board {
+  position: relative;
+  overflow: hidden;
+}
+
+.board .home {
+  position: relative;
+  z-index: 1;
+}
 
 .pcb-traces {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  /* background-color: pink; */
-
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
 }
-.desk-trace {
-  fill: none; 
-  stroke: #f0f1f3; 
-  stroke-width: 13; 
+
+.pcb-copper,
+.pcb-pulses,
+.pcb-pulse-glow {
+  fill: none;
+  stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.pcb-copper {
+  stroke: #203f66;
+  stroke-width: 5;
+}
+
+.pcb-pulses path,
+.pcb-pulse-glow path {
+  opacity: 0; /* shown once its animation starts (and never with reduced motion) */
+}
+
+.pcb-pulses {
+  stroke: var(--gold-bright);
+  stroke-width: 3;
+}
+
+.pcb-pulse-glow {
+  stroke: var(--gold-bright);
+  stroke-width: 9;
+  opacity: 0.22;
+}
+
+.via-ring {
+  fill: var(--bg);
+  stroke: var(--gold);
+  stroke-width: 2.5;
+}
+
+.via-glow {
+  fill: rgba(240, 180, 41, 0.35);
+  stroke: #ffd36b;
+  stroke-width: 3;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(240, 180, 41, 0.9));
 }
 
 /* ---------- Mobile Circuit trace (hidden on desktop) ---------- */
@@ -367,8 +512,9 @@ a {
 }
 /* ---------- Phone / tablet / small screens ---------- */
 @media (max-width: 900px) {
-  .desk-trace{
-    display:none;
+  .pcb-traces,
+  .brand-in {
+    display: none;
   }
   .navbar {
     padding: 0.9rem 1.25rem;
@@ -525,7 +671,18 @@ a {
 
 /* Stop the pulse for visitors who turn off animations */
 @media (prefers-reduced-motion: reduce) {
-  .trace-pulse {
+  .trace-pulse,
+  .brand-pulse,
+  .brand-via circle,
+  .brand-in .brand-in-pulse {
     animation: none;
+  }
+
+  .brand-in .brand-in-pulse {
+    opacity: 0;
+  }
+
+  .brand-pulse {
+    opacity: 0;
   }
 }
