@@ -1,0 +1,67 @@
+import type { ProjectInfo } from '../data/projectData.ts'
+
+/* VLA-enabled 3D printing
+   Page address: /research/vla-3d-printing   (the file name is the last part of the address) */
+
+const project: ProjectInfo = {
+  lists: [
+    { section: 'research', group: 'UTRGV internship' },
+    { section: 'experience', group: 'Internships' },
+  ], // which list pages it shows on (the first one is where its page lives)
+  order: 1, // position on those lists (lower = higher up)
+  code: 'U1',
+  label: 'UTRGV research',
+  title: 'VLA-enabled 3D printing',
+  subtitle: 'A large-format Voron 2.4 3D printer with a camera-based machine learning system that detects print defects.',
+  status: 'in progress',
+  facts: [
+    { label: 'Where', text: 'UTRGV Manufacturing Department' },
+    { label: 'Role', text: 'Hardware lead' },
+    { label: 'Team', text: 'Four members' },
+    { label: 'Dates', text: 'Aug 2026 – Present' },
+  ],
+  overview:
+    `For my UTRGV internship, my team is building a large-format Voron 2.4 3D printer that watches itself print. Cameras capture every layer, and a machine learning model looks for defects. Our goal is a printer that performs on par with commercial printers such as Bambu Lab and Prusa. I lead the hardware design: I planned how the printer is put together, chose its parts, and planned the vision system that the defect detection runs on. When our expected lead could not attend each week, I stepped in to lead the team.`,
+  items: [
+    { title: 'Hardware architecture',
+      text: 'Designed the printer’s hardware architecture and built the full bill of materials.' },
+    { title: 'Vision system',
+      text: 'Planned three stereo depth cameras that capture every layer for YOLO-based defect detection.' },
+    { title: 'Motor buffer circuit',
+      text: 'Planned a buffer circuit for the closed-loop motors, to be prototyped on a breadboard before moving to a custom PCB. Assembly is set for Spring 2027.' },
+    { title: 'Leading the team',
+      text: 'Stepped in to lead when the expected lead could not attend weekly: assigned tasks, set deadlines, and ran team meetings.' },
+    { title: 'Agendas and resource log',
+      text: 'Created weekly agendas and a shared resource log so teammates could get up to speed without searching from scratch.' },
+    { title: 'Teaching USB and CAN',
+      text: 'Taught teammates the differences between USB and CAN, and USB low/full/high-speed transfer rates, so they could pick cameras and sensors that would not overload the host computer.' },
+    { title: 'Wiring pinout',
+      text: 'Shared the main controller board’s pinout and documentation and helped teammates complete the wiring pinout.' },
+    { title: 'Presenting',
+      text: 'Presented the project to the internship advisor, college students, and an audience of several dozen, and covered a teammate’s section when they froze mid-slide.' },
+  ],
+  partsLabel: 'Bill of materials highlights',
+  parts: [
+    { label: 'Motion', text: 'Closed-loop motors' },
+    { label: 'Printhead', text: 'Stealthburner / Clockwork 2' },
+    { label: 'Bed', text: '750 W heated bed' },
+    { label: 'Power', text: 'Filtered power entry module' },
+    { label: 'Host computer', text: 'Jetson Orin Nano Super' },
+    { label: 'Vision', text: 'Three stereo depth cameras, YOLO defect detection' },
+  ],
+  skills: ['Hardware architecture', 'Bill of materials', 'Circuit design', 'USB and CAN protocols', 'Pinouts and wiring', 'Team leadership', 'Public speaking', 'Documentation'],
+  timeline: [
+    { when: 'Aug 2026', what: 'Joined the team; started the hardware architecture and bill of materials', done: true },
+    { when: 'Fall 2026', what: 'Planned the vision system and the motor buffer circuit; presented the project', done: true },
+    { when: 'Spring 2027', what: 'Prototype the buffer circuit on a breadboard, then a custom PCB; assemble the printer', done: false },
+  ],
+  mainPhoto: { shows: 'Photo: you at the whiteboard mapping out the printer’s system flowchart with a teammate', caption: 'Mapping out the system on the whiteboard with a teammate.' },
+  photos: [
+    { shows: 'Photo: you working at a desk in the lab with a laptop and notebook', caption: 'Working through the printer’s hardware plan in the lab.' },
+    { shows: 'Photo: you and a teammate at the whiteboard covered in the flowchart', caption: 'Planning how the parts of the printer connect.' },
+    { shows: 'Photo or screenshot: the bill of materials or the hardware architecture diagram', caption: 'The printer’s hardware architecture.' },
+  ],
+  dates: 'Aug 2026 – Present',
+}
+
+export default project
