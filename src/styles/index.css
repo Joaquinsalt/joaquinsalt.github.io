@@ -431,6 +431,382 @@ a {
   margin: 0 auto;
 }
 
+
+/* ---------- Project pages (UTRGV research, NASA HUNCH, AR Sandbox) ---------- */
+.project {
+  padding: 0 3rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.project section {
+  margin-top: 2.75rem;
+}
+
+.project h2.label {
+  margin-bottom: 0.6rem;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.back:hover {
+  color: var(--gold-bright);
+}
+
+.proj-head {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 3rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.proj-head h1 {
+  font-family: var(--mono);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.proj-head .subtitle {
+  margin: 0 0 1rem;
+  max-width: 34rem;
+}
+
+.glance dl,
+.parts {
+  margin: 0;
+}
+
+.glance h2.label {
+  margin: 0 0 0.9rem;
+}
+
+.glance dl > div + div {
+  margin-top: 0.7rem;
+}
+
+.glance dd,
+.parts dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.95rem;
+}
+
+/* Photo, or a placeholder that says what photo goes there */
+.photo-box {
+  margin: 0;
+}
+
+.photo-box img,
+.placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.photo-box.big img,
+.photo-box.big .placeholder {
+  aspect-ratio: auto;
+  height: clamp(240px, 28vw, 360px);
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  background: var(--card);
+  border: 2px dashed var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.placeholder svg {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.photo-box figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.proj-overview {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+}
+
+.proj-overview .overview {
+  margin-top: 0;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* "What I did": chips with pins, two per row */
+.proj-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.75rem;
+  margin: 0 0.9rem;
+}
+
+.proj-chips .chip:hover {
+  transform: none;
+  border-color: var(--line);
+}
+
+.proj-chips .chip h3 {
+  margin-top: 0;
+}
+
+.proj-chips .chip .small {
+  margin-top: 0;
+}
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+/* Timeline drawn as a trace with a via per milestone */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 5px;
+  background: #203f66;
+  border-radius: 3px;
+}
+
+.timeline::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px rgba(240, 180, 41, 0.7);
+  animation: timeline-run 6s linear infinite;
+}
+
+@keyframes timeline-run {
+  from { left: 0; }
+  to   { left: calc(100% - 40px); }
+}
+
+.timeline li {
+  position: relative;
+  padding-top: 1.6rem;
+}
+
+.tl-via {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2.5px solid var(--gold);
+  background: var(--bg);
+  z-index: 1;
+}
+
+.timeline li.done .tl-via {
+  background: var(--gold);
+}
+
+.timeline .pill {
+  margin-top: 0.35rem;
+}
+
+.timeline .small {
+  margin-top: 0.3rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.proj-next {
+  margin: 3rem 0.9rem 0;
+  max-width: 460px;
+}
+
+.proj-next h3 {
+  margin-top: 0.3rem;
+}
+
+/* List pages (Research, Experience, NASA HUNCH, Projects) */
+.section-head {
+  margin-top: 1.5rem;
+}
+
+.section-head h1 {
+  font-family: var(--mono);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.section-head .subtitle {
+  max-width: 40rem;
+}
+
+.section-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 2.75rem;
+  margin: 0 0.9rem;
+}
+
+.section-list .chip h3 {
+  font-size: 1.2rem;
+}
+
+.chip-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.chip-meta .small {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.section-list .open {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+
+.section-list .chip:hover .open {
+  color: var(--gold-bright);
+}
+
+@media (max-width: 900px) {
+  .section-list {
+    grid-template-columns: 1fr;
+    margin: 0;
+  }
+
+  .section-list .chip::before,
+  .section-list .chip::after {
+    display: none;
+  }
+
+  .project {
+    padding: 0 1.25rem 2rem;
+  }
+
+  .proj-head,
+  .proj-overview,
+  .proj-chips {
+    grid-template-columns: 1fr;
+  }
+
+  .proj-head {
+    gap: 1.5rem;
+  }
+
+  .proj-chips {
+    margin: 0;
+  }
+
+  .proj-chips .chip::before,
+  .proj-chips .chip::after,
+  .proj-next .chip::before,
+  .proj-next .chip::after {
+    display: none;
+  }
+
+  .photo-box.big .placeholder,
+  .photo-box.big img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .parts,
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* timeline turns vertical */
+  .timeline {
+    grid-template-columns: 1fr !important;
+    padding-left: 1.75rem;
+  }
+
+  .timeline::before {
+    left: 5px;
+    top: 0;
+    bottom: 0;
+    right: auto;
+    width: 5px;
+    height: auto;
+  }
+
+  .timeline::after {
+    display: none;
+  }
+
+  .timeline li {
+    padding-top: 0;
+  }
+
+  .tl-via {
+    left: -1.75rem;
+    top: 3px;
+  }
+}
+
+@media (max-width: 560px) {
+  .parts,
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- PCB traces behind the page (desktop) ---------- */
 
 .board {
@@ -672,6 +1048,7 @@ a {
 /* Stop the pulse for visitors who turn off animations */
 @media (prefers-reduced-motion: reduce) {
   .trace-pulse,
+  .timeline::after,
   .brand-pulse,
   .brand-via circle,
   .brand-in .brand-in-pulse {

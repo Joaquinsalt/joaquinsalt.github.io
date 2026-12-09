@@ -2,13 +2,15 @@ import { Link } from 'react-router-dom'
 import WordCard from '../components/Wordcard.tsx'
 import WorkChip from '../components/Workchip.tsx'
 import PcbTraces from '../components/pcbTraces.tsx'
+import { HOME_ELEMENTS, HOME_TRACES } from '../traces/homeTraces.ts'
 import { words, overview, goals, works} from '../data/homeData.ts'
 import profilePhoto from '../assets/pfp.png'
 
 export default function Home() {
   return (
+    <div className="board">
+    <PcbTraces elements={HOME_ELEMENTS} traces={HOME_TRACES} />
     <main className="home">
-      <PcbTraces/>
       <div className="trace" aria-hidden="true"><span className="trace-pulse" /></div>
       <section className="hero">
         <div>
@@ -58,5 +60,6 @@ export default function Home() {
 
       <footer className="footer"></footer>
     </main>
+    </div>
   )
 }

@@ -1,28 +1,37 @@
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar.tsx'
 import Home from './pages/Home.tsx'
+import Section from './pages/Section.tsx'
+import Project from './pages/Project.tsx'
+import { sections } from './data/sections.ts'
+import { allProjects } from './data/projectData.ts'
 
 const Placeholder = ({ title }: { title: string }) => (
   <main className="page"><h1>{title}</h1><p>Coming soon.</p></main>
 )
- 
+
+/* Pages that aren't built yet */
 const pages = [
   ['about', 'About Me and Goals'],
-  ['experience', 'Internships and Work Experience'],
-  ['research', 'UTRGV Research'],
-  ['hunch', 'NASA HUNCH'],
-  ['projects', 'Projects and Technical Skills'],
   ['resume', 'Resume and Credentials'],
   ['activities', 'Activities, Leadership and Service'],
   ['contact', 'Contact'],
 ]
- 
+
 export default function App() {
   return (
     <>
       <Navbar />
       <Routes>
         <Route path="/" element={<Home/>} />
+        {/* list pages: /research, /experience, /hunch, /projects */}
+        {sections.map((s) => (
+          <Route key={s.path} path={s.path} element={<Section section={s} />} />
+        ))}
+        {/* one page per item, e.g. /research/vla-3d-printing */}
+        {allProjects.map((p) => (
+          <Route key={p.path} path={p.path} element={<Project project={p} />} />
+        ))}
         {pages.map(([path, title]) => (
           <Route key={path} path={`/${path}`} element={<Placeholder title={title} />} />
         ))}
@@ -30,4 +39,3 @@ export default function App() {
     </>
   )
 }
- 

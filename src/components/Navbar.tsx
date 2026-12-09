@@ -46,7 +46,7 @@ export default function Navbar() {
 
       <nav className={open ? 'links open' : 'links'}>
         {links.map((l) => (
-          <NavLink key={l.to} to={l.to} end onClick={() => setOpen(false)}>
+          <NavLink key={l.to} to={l.to} end={l.to === '/'} onClick={() => setOpen(false)}>
             {l.label}
           </NavLink>
         ))}
