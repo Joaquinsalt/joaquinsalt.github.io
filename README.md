@@ -31,7 +31,7 @@ Colors are defined as variables at the top of `src/styles/index.css`. The phone 
 
 | Page | Status |
 |---|---|
-| Home | In progress |
+| Home | Complete |
 | About Me and Goals | Planned |
 | Internships and Work Experience | Planned |
 | UTRGV Research | Planned |
