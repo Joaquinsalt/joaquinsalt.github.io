@@ -28,9 +28,9 @@ export const goals = [
 
 export const works: Work[] = [
   { code: 'U1', label: 'UTRGV research', title: 'VLA-enabled 3D printing', status: 'in progress',
-    role: 'My role: hardware research with a team.', evidence: 'Evidence: add approved photo and caption.', to: '/research' },
+    role: 'My role: hardware research with a team.', evidence: 'Evidence: add approved photo and caption.', to: '/research/vla-3d-printing' },
   { code: 'U2', label: 'NASA HUNCH', title: 'Astronaut medical diagnostics', status: 'in progress',
-    role: 'My role: hardware lead.', evidence: 'Evidence: prototype photo and mentor feedback.', to: '/hunch' },
+    role: 'My role: hardware lead.', evidence: 'Evidence: prototype photo and mentor feedback.', to: '/hunch/medical-diagnostic-system' },
   { code: 'U3', label: 'Personal project', title: '8-bit CPU', status: 'in progress',
-    role: 'My role: sole designer.', evidence: 'Evidence: architecture diagram.', to: '/projects' },
+    role: 'My role: sole designer.', evidence: 'Evidence: architecture diagram.', to: '/projects/8-bit-cpu' },
 ]
