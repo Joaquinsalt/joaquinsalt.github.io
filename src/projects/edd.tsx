@@ -1,36 +1,81 @@
 import type { ProjectInfo } from '../data/projectData.ts'
 
-/* Engineering Design and Development (EDD)
+/* Engineering Design and Development (EDD): AtlasPoint
    Page address: /projects/edd   (the file name is the last part of the address) */
 
 const project: ProjectInfo = {
   lists: [{ section: 'projects', group: 'School' }], // which list pages it shows on (the first one is where its page lives)
   order: 4, // position on those lists (lower = higher up)
-  code: 'U5',
-  label: 'School project',
-  title: 'Engineering Design and Development (EDD)',
-  subtitle: 'Developing a working physical solution to a real-world problem with a four-member team.',
+  code: `U5`,
+  label: `School project · EDD`,
+  title: `AtlasPoint`,
+  subtitle: `A Bluetooth badge and room gateway system that shows which room a person is in, live, built by my four-member EDD team, HEILOS.`,
   status: 'in progress',
   facts: [
-    { label: 'Type', text: 'School project' },
-    { label: 'Team', text: 'Four members' },
-    { label: 'Dates', text: 'Aug 2026 – Present' },
+    { label: `Class`, text: `Engineering Design and Development (EDD)` },
+    { label: `Team`, text: `HEILOS, four members` },
+    { label: `My role`, text: `Hardware and hardware research; lead CAD designer` },
+    { label: `Dates`, text: `Aug 2026 – Present` },
   ],
   overview:
-    `In Engineering Design and Development, my four-member team is identifying and researching a real-world problem and developing a functional physical engineering solution through an iterative design process.`,
+    `Schools and workplaces still find people the old way: intercom pages, two-way radios and staff walking the halls. In most schools, no one can see where a specific student or employee is at a given time. For Engineering Design and Development, my team, HEILOS, designed AtlasPoint. Each person wears a card beacon on a lanyard that broadcasts its ID about once a second. A gateway in every room and hallway section hears nearby badges and measures their signal strength, and a server picks the gateway that hears each badge strongest. The front office and first responders search a name on a live map and see the room. I handled the hardware: researching and choosing the badges and gateways, and leading the CAD design.`,
+  purpose:
+    `When someone can’t be found, every minute matters: a parent waiting at pickup, a student the nurse needs, or a teacher who pressed a panic button. Thirteen states, including Texas, have passed Alyssa’s Law, which requires silent alarms that reach first responders, so schools are already expected to know where help is needed. AtlasPoint turns a building-wide search into one lookup, using low-cost Bluetooth hardware a district can afford.`,
+  challenge: {
+    users: `The front office and first responders, finding students and staff inside a school during operating hours.`,
+    constraints: [
+      { title: `Accuracy: ≤ 3 m`, text: `Room-level. The strongest gateway in the room wins, and walls weaken the next room’s signal by 3–15 dB.` },
+      { title: `Speed: ≤ 30 s`, text: `Badges broadcast every second and the server averages 5 readings, about 5–10 seconds.` },
+      { title: `Coverage: ≥ 95%`, text: `A gateway in every room, plus one about every 15 m of hallway, gym and stairs.` },
+      { title: `Cost: ≤ $10 per person per year`, text: `For 800 people: 60 gateways at $89 plus 800 badges at $10, over 3 years, is about $5.56 per person per year.` },
+      { title: `Install: ≤ 40 labor-hours`, text: `Gateways plug in and screw to the wall: 60 at about 15 minutes each is about 15 hours.` },
+      { title: `Privacy: 4 of 4 controls`, text: `On only during school hours, room-level only, staff-only map, and no location history kept.` },
+    ],
+  },
   items: [
-    { title: 'Problem research',
-      text: 'Identifying and researching a real-world problem.' },
-    { title: 'Iterative design',
-      text: 'Developing a functional physical solution through an iterative design process.' },
+    { title: `Hardware research`,
+      text: `Researched Bluetooth hardware and chose the parts: a Bluetooth gateway for each room and a card beacon for each person.` },
+    { title: `Bill of materials`,
+      text: `Built the prototype’s bill of materials: 4 gateways and 10 card beacons, $456 total.` },
+    { title: `CAD design`,
+      text: `As lead CAD designer, I’m designing the badge holder and the gateway wall mount, to be 3D printed and fit-checked in the spring.` },
+    { title: `Comparing ideas`,
+      text: `With my team, compared five ideas (Wi-Fi phone tracking, RFID door readers, QR check-in, cameras with face ID, and Bluetooth badges) and scored existing products in a decision matrix. AtlasPoint scored highest, 25 out of 30.` },
   ],
-  skills: ['Engineering design process', 'Research', 'Teamwork'],
-  timeline: [],
-  mainPhoto: { shows: 'Photo: your team working on the EDD project', caption: 'Our EDD team at work.' },
-  photos: [],
-  dates: 'Aug 2026 – Present',
-  reflection: 'TODO: What have you learned so far from the design process and working in a team of four? 3–5 sentences.',
-  nextStep: 'TODO: What is your team’s next step in the design process?',
+  partsLabel: `Bill of materials (prototype)`,
+  parts: [
+    { label: `Bluetooth gateway`, text: `MOKOSMART · 4 × $89.00 = $356` },
+    { label: `Card beacon`, text: `minewstore · 10 × $10.00 = $100` },
+    { label: `Total`, text: `$456` },
+  ],
+  results: {
+    expected: [
+      `Find a person’s room in 30 seconds or less, within 3 m`,
+      `Cover at least 95% of the floor for under $10 per person per year`,
+      `All targets are design estimates, measured during spring testing`,
+    ],
+    sofar: [
+      `Researched the problem, existing products and a related patent`,
+      `Chose the design with a decision matrix`,
+      `Chose the hardware and built the bill of materials`,
+      `Started the CAD for the badge holder and gateway mount`,
+    ],
+  },
+  skills: ['Hardware research', 'Bill of materials', 'CAD modeling', 'Bluetooth Low Energy (BLE)', 'Engineering design process', 'Teamwork'],
+  timeline: [
+    { when: `Aug 2026`, what: `Formed team HEILOS and started researching the problem`, done: true },
+    { when: `Dec 2026`, what: `Presented our research, design and bill of materials`, done: true },
+    { when: `Jan 2027`, what: `Order the gateways and badges; finish the CAD for the holder and mount`, done: false },
+    { when: `Spring 2027`, what: `Install in a test wing; test accuracy, speed and battery; present final results`, done: false },
+  ],
+  // No photos yet. When you have one, remove the // from the line below and point src at it.
+  // mainPhoto: { shows: `Photo: your team with a badge or gateway prototype`, caption: `Team HEILOS working on AtlasPoint.` },
+  photos: [
+    // { shows: `Screenshot: your CAD model of the badge holder or gateway mount`, caption: `My CAD design for the gateway mount.` },
+  ],
+  dates: `Aug 2026 – Present`,
+  reflection: `TODO: What have you learned so far? For example: how you picked the gateway and beacon, what you learned about Bluetooth signal strength, or what designing the CAD taught you. 3–5 sentences.`,
+  nextStep: `Finish the CAD for the badge holder and gateway mount, then install and test AtlasPoint in a test wing in Spring 2027.`,
 }
 
 export default project

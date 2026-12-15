@@ -68,14 +68,14 @@ const project: ProjectInfo = {
   dates: 'Aug 2026 – Present',
   purpose:
     `Large 3D prints can run for many hours, and one bad layer can ruin the whole part. Our printer is built to find and fix printing mistakes while it prints: cameras capture every layer and a machine learning model checks each one for defects. The goal is a printer that performs on par with commercial printers such as Bambu Lab and Prusa.`,
-  question: 'TODO: Write your research question in one sentence. Example shape: "Can [method] detect [kind of defect] during printing on [our printer]?" Ask your mentor if you are unsure how they phrase it.',
+  question: 'Can an open-source Voron 2.4 printer that photographs every layer with three stereo depth cameras and runs a YOLO-based defect detector not only detect print failures (spaghetti,, layer shift,, warping,, blobbing) as reliably as the closed-source detection on Bambu Lab and Prusa printers,, but also respond by adjusting printer settings,, which those systems cannot do?',
   methods: [
     { label: 'Printer', text: 'Large-format Voron 2.4 with closed-loop motors' },
     { label: 'Vision', text: 'Three stereo depth cameras capturing every layer' },
     { label: 'Defect detection', text: 'YOLO-based machine learning model' },
     { label: 'Host computer', text: 'Jetson Orin Nano Super' },
     { label: 'Connections', text: 'USB and CAN, chosen so cameras and sensors don’t overload the host computer' },
-    { label: 'Mentor / lab', text: 'TODO: Add your mentor’s name and lab, only if they approve.' },
+    { label: 'Mentor / lab', text: 'UTRGV Manufacturing Department, Dr. Anthony Medellin' },
   ],
   results: {
     expected: [
@@ -91,12 +91,16 @@ const project: ProjectInfo = {
   },
   feedback: [
     {
-      from: 'TODO: Who gave feedback? (your internship advisor, a professor, the audience at your presentation)',
-      said: 'TODO: What did they say about the design or your presentation?',
-      changed: 'TODO: What did you change because of it?',
+      from: 'Our Advisor',
+      said: 'My neutral and power was mixed causing a shortcircuit',
+      changed: 'I rewired the diagram',
     },
   ],
-  reflection: 'TODO: What have you learned so far? For example: what you learned about USB vs. CAN, about planning hardware before building it, or about leading the team when your lead couldn’t attend. 3–5 sentences.',
+  reflection: `I have learned how to create hardware and software architecture. I had to read multiple datasheets and silkscreens to see how components would connect and how much power they would pull. This was challenging because we were modifying what
+    was on the Voron 2.4 by default, so a lot of information had not been fully documented, such as implementing closed-loop motors with the microcontroller. I have also had to learn the basics of how communication protocols work, mainly
+    how they transfer data, such as CAN using differential signals over a twisted pair to prevent interference. I learned how to lead a presentation every time we presented our project to the students and our advisor.
+    I learned the importance of pacing myself to prevent burnout, since we only had around 5–6 hours a week for the project, 4 of them in the internship.
+  `,
   nextStep: 'Prototype the motor buffer circuit on a breadboard, move it to a custom PCB, and assemble the printer in Spring 2027.',
 }
 
