@@ -4,6 +4,7 @@ import ToFill from '../components/ToFill.tsx'
 import { PAGE_ELEMENTS, PAGE_TRACES } from '../traces/pageTraces.ts'
 import { activitiesIntro, leadership, service } from '../data/activitiesData.ts'
 import type { Activity } from '../data/activitiesData.ts'
+import { allHobbies } from '../data/hobbyData.ts'
 
 /* Activities, Leadership and Service. The words are in src/data/activitiesData.ts. */
 
@@ -39,6 +40,21 @@ export default function Activities() {
         <section>
           <h2 className="label">Leadership</h2>
           <List items={leadership} />
+        </section>
+
+        {/* Interest pages: one file each in src/hobbies/ */}
+        <section>
+          <h2 className="label">Interests</h2>
+          <div className="section-list">
+            {allHobbies.map((h) => (
+              <Link key={h.path} to={h.path} className="chip card info-card">
+                <p className="label">{h.when}</p>
+                <h3>{h.title}</h3>
+                <p className="small">{h.summary}</p>
+                <span className="info-link">Open →</span>
+              </Link>
+            ))}
+          </div>
         </section>
 
         {/* <section>

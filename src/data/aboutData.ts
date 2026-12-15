@@ -14,7 +14,7 @@ export const aboutIntro =
 export const interests: AboutCard[] = [
   { title: 'Low-level hardware', text: 'Computer architecture, integrated circuits, semiconductor devices and digital electronics: how a computer works all the way down.' },
   { title: 'Asynchronous logic', text: 'Null Convention Logic, a way to design CPUs that uses handshake signals instead of a clock.' },
-  { title: 'Reading', text: 'TODO: What do you like to read? One or two sentences.' },
+  { title: 'Reading', text: `Light novels, novels and manga. My favorites include Fullmetal Alchemist, Lord of the Mysteries and H. P. Lovecraft.`, link: { to: '/activities/reading', label: 'Reading' } },
 ]
 
 /* Strengths, each with real evidence */

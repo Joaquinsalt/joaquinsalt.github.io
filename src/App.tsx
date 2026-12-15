@@ -8,11 +8,13 @@ import Resume from './pages/Resume.tsx'
 import Contact from './pages/Contact.tsx'
 import About from './pages/About.tsx'
 import Activities from './pages/Activities.tsx'
+import Hobby from './pages/Hobby.tsx'
 import Skills from './pages/Skills.tsx'
 import Updates from './pages/Updates.tsx'
 import Footer from './components/Footer.tsx'
 import { sections } from './data/sections.ts'
 import { allProjects } from './data/projectData.ts'
+import { allHobbies } from './data/hobbyData.ts'
 
 export default function App() {
   return (
@@ -33,6 +35,10 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/about" element={<About />} />
         <Route path="/activities" element={<Activities />} />
+        {/* one page per interest, e.g. /activities/chess */}
+        {allHobbies.map((h) => (
+          <Route key={h.path} path={h.path} element={<Hobby hobby={h} />} />
+        ))}
         <Route path="/skills" element={<Skills />} />
         <Route path="/updates" element={<Updates />} />
       </Routes>

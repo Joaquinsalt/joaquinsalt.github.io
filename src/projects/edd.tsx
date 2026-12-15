@@ -1,4 +1,6 @@
 import type { ProjectInfo } from '../data/projectData.ts'
+// Your CAD drawing from the EDD slides (12/7/2026). To show it, remove the // here AND on the cadDrawing photo line below.
+// import cadDrawing from '../assets/EDD26-27/cadDrawing.png'
 
 /* Engineering Design and Development (EDD): AtlasPoint
    Page address: /projects/edd   (the file name is the last part of the address) */
@@ -71,6 +73,7 @@ const project: ProjectInfo = {
   // No photos yet. When you have one, remove the // from the line below and point src at it.
   // mainPhoto: { shows: `Photo: your team with a badge or gateway prototype`, caption: `Team HEILOS working on AtlasPoint.` },
   photos: [
+    // { src: cadDrawing, fit: 'contain', shows: `Joaquin’s CAD drawing for AtlasPoint, with top, side and 3D views and dimensions in millimeters`, caption: `My CAD drawing for AtlasPoint (Dec 7, 2026).` },
     // { shows: `Screenshot: your CAD model of the badge holder or gateway mount`, caption: `My CAD design for the gateway mount.` },
   ],
   dates: `Aug 2026 – Present`,

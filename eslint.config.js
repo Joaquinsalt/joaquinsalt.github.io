@@ -20,8 +20,8 @@ export default defineConfig([
     },
   },
   {
-    // project files export their info plus an optional Extra component, which this rule doesn't allow
-    files: ['src/projects/**/*.tsx'],
+    // project and interest files export their info (and projects an optional Extra component), which this rule doesn't allow
+    files: ['src/projects/**/*.tsx', 'src/hobbies/**/*.tsx'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
 ])
