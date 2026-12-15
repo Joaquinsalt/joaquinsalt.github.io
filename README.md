@@ -32,12 +32,12 @@ Colors are defined as variables at the top of `src/styles/index.css`. The phone 
 | Page | Status |
 |---|---|
 | Home | Complete |
-| About Me and Goals | Planned |
-| Internships and Work Experience | Planned |
-| UTRGV Research | Planned |
-| NASA HUNCH | Planned |
-| Projects and Technical Skills | Planned |
-| Resume and Credentials | Planned |
-| Activities, Leadership and Service | Planned |
-| Contact | Planned |
+| About Me and Goals | WIP |
+| Internships and Work Experience | Complete |
+| UTRGV Research | Complete|
+| NASA HUNCH | Complete |
+| Projects and Technical Skills | Complete |
+| Resume and Credentials | Complete |
+| Activities, Leadership and Service | WIP|
+| Contact | Complete|
 
