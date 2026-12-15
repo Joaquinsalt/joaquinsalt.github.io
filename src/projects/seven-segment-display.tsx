@@ -34,14 +34,27 @@ const project: ProjectInfo = {
     { when: 'Nov 2024', what: 'Started the design', done: true },
     { when: 'Jan 2025', what: 'Finished the working circuit', done: true },
   ],
-  mainPhoto: { src: finalProduct, fit: 'contain', shows: 'The finished seven-segment display circuit on a breadboard', caption: 'The finished circuit.' },
+  mainPhoto: {
+    src: finalProduct,
+    shows: 'The finished seven-segment display circuit on a breadboard',
+    caption: 'The finished circuit.' },
   photos: [
     { src: progressBreadboard, shows: 'The breadboard circuit partway through the build', caption: 'The circuit partway through the build.' },
     { src: simulationTest, shows: 'Testing the circuit in the Arduino microcontroller simulation', caption: 'Testing the circuit in simulation.' },
   ],
   dates: 'Nov 2024 – Jan 2025',
-  reflection: 'TODO: What did you learn building this? For example: Boolean algebra, or debugging a breadboard full of wires. What would you do differently? 3–5 sentences.',
-  nextStep: 'TODO: How does this project lead into your next one (for example, the 8-bit CPU)?',
+  reflection: 
+  `This project taught me how important the planning stage is. 
+   Before building, we spent weeks learning Boolean algebra, and 
+   I used my equations and simulation as a reference while wiring the breadboard, which made the build easier. 
+   I did make mistakes: I shorted a connection and damaged a logic gate IC. 
+   But I was able to debug with a logic probe, using my plans to check each connection. 
+   If I did it again, I would build and test one small section at a time, such as the logic for each button, before connecting everything. `,
+  nextStep: `
+    This project made me curious about how logic gate ICs work at the transistor level, 
+    which led me to research transistors through YouTube and the ICs' datasheets.
+    Next, I'm applying what I learned to designing my 8-bit CPU, where I'll build and test each section on its own before connecting them.
+  `,
 }
 
 export default project

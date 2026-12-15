@@ -41,10 +41,10 @@ const project: ProjectInfo = {
     { when: 'Winter break 2026', what: 'Begin assembling the system', done: false },
     { when: 'Spring 2027', what: 'Finish assembly', done: false },
   ],
-  mainPhoto: { src: mePresenting, shows: 'Team members in suits talking with a visitor in front of the VITALS display at the showcase', caption: 'Talking visitors through our project at the showcase.' },
+  mainPhoto: { src: mePresenting, shows: 'Team members in suits talking with a NASA employee in front of the VITALS display at the showcase', focus: 'center 35%',caption: 'Talking visitors through our project at the showcase.' },
   photos: [
     { src: allPeople, shows: 'A large group of students posing together at the NASA HUNCH project showcase', caption: 'At the NASA HUNCH project showcase.' },
-    { src: nasaTesting, shows: 'A NASA employee typing on the system’s laptop while team members watch', caption: 'A NASA employee testing our system while our team watches.' },
+    { src: nasaTesting,focus: 'center 14%', shows: 'A NASA employee typing on the system’s laptop while team members watch', caption: 'A NASA employee testing our system while our team watches.' },
     { src: brochureOutside, fit: 'contain', shows: 'Outside of the team’s VITALS trifold brochure', caption: 'Our project brochure, outside.' },
     { src: brochureInside, fit: 'contain', shows: 'Inside of the team’s VITALS trifold brochure', caption: 'Our project brochure, inside.' },
     { shows: 'Photo: the blood pressure monitor you took apart, with its parts laid out', caption: 'Parts from the blood pressure monitor I reverse-engineered.' },
@@ -72,13 +72,19 @@ const project: ProjectInfo = {
   },
   feedback: [
     {
-      from: 'TODO: Who reviewed it? (your NASA HUNCH mentor, the PDR reviewers, showcase visitors)',
-      said: 'TODO: What feedback did you get at the PDR or showcase?',
-      changed: 'TODO: What did you revise in the design because of it?',
+      from: "Showcase visitors, students, and HUNCH people",
+      said: `TODO: What feedback did you get at the PDR or showcase?`,
+      changed: "We are now planning on putting the AI to a local cloud and making the hardware into a more compact design such as a watch.",
     },
   ],
-  reflection: 'TODO: What have you learned so far? For example: what reverse-engineering the blood pressure monitor taught you, why the diode matters, or what presenting alone at the showcase was like. 3–5 sentences.',
-  nextStep: 'Begin assembling the system over winter break, then finish assembly in Spring 2027.',
+  reflection: `
+    I learned to see what we can reuse from other equipment to save money, such as taking apart the blood pressure monitor. I powered it while it was taken apart to see how each component interacted with each other.
+    I determined the most important components for an MVP (minimum viable product) are the motor, solenoid, and air pressure sensor.
+    After that I tried to find a datasheet but couldn't, so I had to decide exactly what specs I needed, mainly the maximum voltage and current the motor needs, which I measured by supplying low power and using a multimeter.
+    I also learned why diodes matter and must always be paired with motors: when a motor turns off it produces a voltage spike (back-EMF), and a flyback diode protects the circuit from it. Overall, I learned
+    why certain components matter, how to abstract hardware to the base level (seeing the components it absolutely needs to function), and debugging.  
+  `,
+  nextStep: 'Begin creating a wire diagram and assembling the system over winter break, then finish assembly in Spring 2027.',
 }
 
 export default project

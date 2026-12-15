@@ -61,7 +61,7 @@ const project: ProjectInfo = {
   ],
   mainPhoto: { src: whiteboardWithTeammate, focus: 'center 37%', shows: 'Joaquin drawing the printer’s system flowchart on a whiteboard while a teammate watches', caption: 'Mapping out the system on the whiteboard with a teammate.' },
   photos: [
-    { src: meTyping, shows: 'Joaquin working at a desk in the lab with a laptop and notebook', caption: 'Working through the printer’s hardware plan in the lab.' },
+    { src: meTyping,focus: 'center 28%', shows: 'Joaquin working at a desk in the lab with a laptop and notebook', caption: 'Working through the printer’s hardware plan in the lab.' },
     { src: whiteboardFlowchart, shows: 'Joaquin and a teammate at a whiteboard covered in the flowchart', caption: 'Planning how the parts of the printer connect.' },
     { src: hardwareFlowchart, fit: 'contain', shows: 'Flowchart of the printer’s hardware architecture', caption: 'The printer’s hardware architecture.' },
   ],
