@@ -47,6 +47,14 @@ export const sections: Section[] = [
     intro: 'Things I have designed and built on my own and in class.',
     groupOrder: ['Personal', 'School'],
   },
+    {
+    key: 'projects',
+    path: '/projects',
+    label: 'Projects',
+    title: 'Projects',
+    intro: 'Things I have designed and built on my own and in class.',
+    groupOrder: ['Personal', 'School'],
+  },
 ]
 
 /* The projects on a list, grouped. Worked out from the project files. */
