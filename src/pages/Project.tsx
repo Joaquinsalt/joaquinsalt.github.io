@@ -13,7 +13,7 @@ function PhotoBox({ photo, big = false }: { photo: Photo; big?: boolean }) {
   return (
     <figure className={big ? 'photo-box big' : 'photo-box'}>
       {photo.src ? (
-        <img src={photo.src} alt={photo.shows} />
+        <img src={photo.src} alt={photo.shows} style={{ objectFit: photo.fit ?? 'cover', objectPosition: photo.focus ?? 'center' }} />
       ) : (
         <div className="placeholder" role="img" aria-label={photo.shows}>
           <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
@@ -61,9 +61,11 @@ export default function Project({ project: p }: { project: ProjectPage }) {
           </aside>
         </header>
 
-        <section className="proj-main">
-          <PhotoBox photo={p.mainPhoto} big />
-        </section>
+        {p.mainPhoto && (
+          <section className="proj-main">
+            <PhotoBox photo={p.mainPhoto} big />
+          </section>
+        )}
 
         <section className="proj-overview">
           <div>

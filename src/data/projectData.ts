@@ -15,7 +15,13 @@ import type { Status } from './homeData.ts'
 export type Item = { title: string; text: string }
 export type Fact = { label: string; text: string }
 /* A grey box that says what photo goes there. When you have the photo, add src. */
-export type Photo = { shows: string; caption: string; src?: string }
+export type Photo = {
+  shows: string      // what the photo shows (also read aloud by screen readers)
+  caption: string
+  src?: string       // the imported photo; leave out to show a placeholder box
+  fit?: 'cover' | 'contain' // 'contain' = show the whole image, no cropping (good for diagrams)
+  focus?: string     // which part stays in view when it crops, e.g. 'top' or 'center 20%'
+}
 export type Milestone = { when: string; what: string; done: boolean }
 
 /* The list pages a project can appear on (set up in src/data/sections.ts) */
@@ -39,7 +45,7 @@ export type ProjectInfo = {
   partsLabel?: string
   skills: string[]
   timeline: Milestone[]  // shown as a trace with vias (leave empty to hide)
-  mainPhoto: Photo       // the big photo near the top
+  mainPhoto?: Photo        // the big photo near the top
   photos: Photo[]        // the gallery (leave empty to hide)
   Extra?: ComponentType  // optional: your own JSX section, shown after "What I did"
 }

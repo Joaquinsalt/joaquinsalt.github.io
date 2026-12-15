@@ -1,4 +1,6 @@
 import type { ProjectInfo } from '../data/projectData.ts'
+import lensEdgerOpen from '../assets/eyeDoc/lensecutter2.jpg'
+// import lensEdger from '../assets/eyeDoc/lensecutter1.jpg'
 
 /* Optical technician
    Page address: /experience/barrera-eye-center   (the file name is the last part of the address) */
@@ -33,10 +35,10 @@ const project: ProjectInfo = {
     { when: 'Summer 2025', what: 'First summer as an optical technician', done: true },
     { when: 'Summer 2026', what: 'Second summer; planned and budgeted two office PCs', done: true },
   ],
-  mainPhoto: { shows: 'Photo: you at the lens edger making a pair of glasses', caption: 'Making prescription eyewear.' },
+  mainPhoto: { src: lensEdgerOpen, shows: 'The lens edger at Barrera Eye Center with its lid open', caption: 'The lens edger I used to make prescription eyewear.' },
   photos: [
-    { shows: 'Photo: the lens edger and shape-measuring tool', caption: 'The tools I used every day.' },
-    { shows: 'Photo: one of the office PCs you planned', caption: 'One of the PCs I planned for the office.' },
+    // { src: lensEdger, shows: 'The lens edger with its lid closed', caption: 'The lens edger, ready to cut a lens.' },
+    // { shows: 'Photo: one of the office PCs you planned', caption: 'One of the PCs I planned for the office.' },
   ],
   dates: 'Jun – Jul 2025; Jun – Jul 2026',
 }

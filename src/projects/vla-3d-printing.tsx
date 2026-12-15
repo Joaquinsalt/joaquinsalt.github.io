@@ -1,4 +1,8 @@
 import type { ProjectInfo } from '../data/projectData.ts'
+import whiteboardWithTeammate from '../assets/UTRGVINTERNMAN26-27/drawingFirstFlowchartOnWhiteboardDraft2.jpg'
+import whiteboardFlowchart from '../assets/UTRGVINTERNMAN26-27/drawingFirstFlowchartOnWhiteboardDraft.jpeg'
+import meTyping from '../assets/UTRGVINTERNMAN26-27/meTyping.jpeg'
+import hardwareFlowchart from '../assets/UTRGVINTERNMAN26-27/flowChartHardware.png'
 
 /* VLA-enabled 3D printing
    Page address: /research/vla-3d-printing   (the file name is the last part of the address) */
@@ -55,11 +59,11 @@ const project: ProjectInfo = {
     { when: 'Fall 2026', what: 'Planned the vision system and the motor buffer circuit; presented the project', done: true },
     { when: 'Spring 2027', what: 'Prototype the buffer circuit on a breadboard, then a custom PCB; assemble the printer', done: false },
   ],
-  mainPhoto: { shows: 'Photo: you at the whiteboard mapping out the printer’s system flowchart with a teammate', caption: 'Mapping out the system on the whiteboard with a teammate.' },
+  mainPhoto: { src: whiteboardWithTeammate, focus: 'center 37%', shows: 'Joaquin drawing the printer’s system flowchart on a whiteboard while a teammate watches', caption: 'Mapping out the system on the whiteboard with a teammate.' },
   photos: [
-    { shows: 'Photo: you working at a desk in the lab with a laptop and notebook', caption: 'Working through the printer’s hardware plan in the lab.' },
-    { shows: 'Photo: you and a teammate at the whiteboard covered in the flowchart', caption: 'Planning how the parts of the printer connect.' },
-    { shows: 'Photo or screenshot: the bill of materials or the hardware architecture diagram', caption: 'The printer’s hardware architecture.' },
+    { src: meTyping, shows: 'Joaquin working at a desk in the lab with a laptop and notebook', caption: 'Working through the printer’s hardware plan in the lab.' },
+    { src: whiteboardFlowchart, shows: 'Joaquin and a teammate at a whiteboard covered in the flowchart', caption: 'Planning how the parts of the printer connect.' },
+    { src: hardwareFlowchart, fit: 'contain', shows: 'Flowchart of the printer’s hardware architecture', caption: 'The printer’s hardware architecture.' },
   ],
   dates: 'Aug 2026 – Present',
 }

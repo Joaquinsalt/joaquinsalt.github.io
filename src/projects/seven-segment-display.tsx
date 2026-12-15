@@ -1,4 +1,7 @@
 import type { ProjectInfo } from '../data/projectData.ts'
+import finalProduct from '../assets/SevenSegmentDisplay/finalProductPhoto.jpeg'
+import progressBreadboard from '../assets/SevenSegmentDisplay/progressBreadboard.jpeg'
+import simulationTest from '../assets/SevenSegmentDisplay/testOnArduinoMCUSimulation.jpeg'
 
 /* Seven-segment display
    Page address: /projects/seven-segment-display   (the file name is the last part of the address) */
@@ -31,9 +34,10 @@ const project: ProjectInfo = {
     { when: 'Nov 2024', what: 'Started the design', done: true },
     { when: 'Jan 2025', what: 'Finished the working circuit', done: true },
   ],
-  mainPhoto: { shows: 'Photo: the finished breadboard circuit showing a word on the display', caption: 'The finished circuit.' },
+  mainPhoto: { src: finalProduct, fit: 'contain', shows: 'The finished seven-segment display circuit on a breadboard', caption: 'The finished circuit.' },
   photos: [
-    { shows: 'Screenshot: the circuit in the simulation software', caption: 'The circuit in simulation.' },
+    { src: progressBreadboard, shows: 'The breadboard circuit partway through the build', caption: 'The circuit partway through the build.' },
+    { src: simulationTest, shows: 'Testing the circuit in the Arduino microcontroller simulation', caption: 'Testing the circuit in simulation.' },
   ],
   dates: 'Nov 2024 – Jan 2025',
 }

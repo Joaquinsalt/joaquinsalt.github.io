@@ -1,4 +1,9 @@
 import type { ProjectInfo } from '../data/projectData.ts'
+import mePresenting from '../assets/HUNCH26-27/mePresenting.jpg'
+import allPeople from '../assets/HUNCH26-27/allPeople.jpg'
+import nasaTesting from '../assets/HUNCH26-27/myGroupLookingAtNASAEmployeeTestingItem.jpg'
+import brochureOutside from '../assets/HUNCH26-27/outsideBrochure.png'
+import brochureInside from '../assets/HUNCH26-27/brochure.png'
 
 /* Medical diagnostic system
    Page address: /hunch/medical-diagnostic-system   (the file name is the last part of the address) */
@@ -36,12 +41,12 @@ const project: ProjectInfo = {
     { when: 'Winter break 2026', what: 'Begin assembling the system', done: false },
     { when: 'Spring 2027', what: 'Finish assembly', done: false },
   ],
-  mainPhoto: { shows: 'Photo: your team talking a visitor through the project in front of your display at the showcase', caption: 'Talking visitors through our project at the showcase.' },
+  mainPhoto: { src: mePresenting, shows: 'Team members in suits talking with a visitor in front of the VITALS display at the showcase', caption: 'Talking visitors through our project at the showcase.' },
   photos: [
-    { shows: 'Photo: the whole group at the NASA HUNCH project showcase', caption: 'At the NASA HUNCH project showcase.' },
-    { shows: 'Photo: a visitor trying the system on the laptop while your team watches', caption: 'A visitor trying the system while our team watches.' },
-    { shows: 'Photo: the outside of your team’s trifold brochure', caption: 'Our project brochure, outside.' },
-    { shows: 'Photo: the inside of your team’s trifold brochure', caption: 'Our project brochure, inside.' },
+    { src: allPeople, shows: 'A large group of students posing together at the NASA HUNCH project showcase', caption: 'At the NASA HUNCH project showcase.' },
+    { src: nasaTesting, shows: 'A NASA employee typing on the system’s laptop while team members watch', caption: 'A NASA employee testing our system while our team watches.' },
+    { src: brochureOutside, fit: 'contain', shows: 'Outside of the team’s VITALS trifold brochure', caption: 'Our project brochure, outside.' },
+    { src: brochureInside, fit: 'contain', shows: 'Inside of the team’s VITALS trifold brochure', caption: 'Our project brochure, inside.' },
     { shows: 'Photo: the blood pressure monitor you took apart, with its parts laid out', caption: 'Parts from the blood pressure monitor I reverse-engineered.' },
   ],
   dates: 'Aug 2026 – Present',
