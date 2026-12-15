@@ -27,7 +27,7 @@ const hobby: HobbyInfo = {
     { title: `Long bow vs. compound`,
       text: `At that time I was not very strong so I preferred the compound bow as it does not require that much physical strength due to the pully system, but I want to use the long bow which is one reason as to why I excercise more.` },
   ],
-  next: `TODO: Would you shoot again someday (at a range or club)? Or say how archery connects to something you do now, like focus in chess or patience in hardware work.
+  next: `
     I would want to shoot a bow again someday at a range. Archery has taught me patience when it comes to learning a new skill as archery requires connsitency over time to improve.
     This connects to my interests in hardware because I like to learn hard things, and to learn those hard things you need to be connsistent and patient with yourself. 
   `,
