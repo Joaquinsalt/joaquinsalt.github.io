@@ -33,6 +33,8 @@ const project: ProjectInfo = {
   mainPhoto: { shows: 'Image: your CPU architecture diagram', caption: 'The CPU’s architecture.' },
   photos: [],
   dates: 'Aug 2026 – Present',
+  reflection: 'TODO: What have you learned so far from researching instruction sets and datapaths? What surprised you or was hardest to understand? 3–5 sentences.',
+  nextStep: 'Settle the instruction set and datapath, so I can finish the CPU’s architecture.',
 }
 
 export default project

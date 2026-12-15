@@ -66,6 +66,38 @@ const project: ProjectInfo = {
     { src: hardwareFlowchart, fit: 'contain', shows: 'Flowchart of the printer’s hardware architecture', caption: 'The printer’s hardware architecture.' },
   ],
   dates: 'Aug 2026 – Present',
+  purpose:
+    `Large 3D prints can run for many hours, and one bad layer can ruin the whole part. Our printer is built to find and fix printing mistakes while it prints: cameras capture every layer and a machine learning model checks each one for defects. The goal is a printer that performs on par with commercial printers such as Bambu Lab and Prusa.`,
+  question: 'TODO: Write your research question in one sentence. Example shape: "Can [method] detect [kind of defect] during printing on [our printer]?" Ask your mentor if you are unsure how they phrase it.',
+  methods: [
+    { label: 'Printer', text: 'Large-format Voron 2.4 with closed-loop motors' },
+    { label: 'Vision', text: 'Three stereo depth cameras capturing every layer' },
+    { label: 'Defect detection', text: 'YOLO-based machine learning model' },
+    { label: 'Host computer', text: 'Jetson Orin Nano Super' },
+    { label: 'Connections', text: 'USB and CAN, chosen so cameras and sensors don’t overload the host computer' },
+    { label: 'Mentor / lab', text: 'TODO: Add your mentor’s name and lab, only if they approve.' },
+  ],
+  results: {
+    expected: [
+      'A large-format printer that detects defects layer by layer while it prints',
+      'Performance on par with commercial printers such as Bambu Lab and Prusa',
+    ],
+    sofar: [
+      'Hardware architecture designed and full bill of materials built',
+      'Vision system planned (three stereo depth cameras)',
+      'Motor buffer circuit planned; breadboard prototype comes next',
+      'Printer not assembled yet; assembly is set for Spring 2027',
+    ],
+  },
+  feedback: [
+    {
+      from: 'TODO: Who gave feedback? (your internship advisor, a professor, the audience at your presentation)',
+      said: 'TODO: What did they say about the design or your presentation?',
+      changed: 'TODO: What did you change because of it?',
+    },
+  ],
+  reflection: 'TODO: What have you learned so far? For example: what you learned about USB vs. CAN, about planning hardware before building it, or about leading the team when your lead couldn’t attend. 3–5 sentences.',
+  nextStep: 'Prototype the motor buffer circuit on a breadboard, move it to a custom PCB, and assemble the printer in Spring 2027.',
 }
 
 export default project

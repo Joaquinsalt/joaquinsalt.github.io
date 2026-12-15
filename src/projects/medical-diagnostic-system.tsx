@@ -50,6 +50,35 @@ const project: ProjectInfo = {
     { shows: 'Photo: the blood pressure monitor you took apart, with its parts laid out', caption: 'Parts from the blood pressure monitor I reverse-engineered.' },
   ],
   dates: 'Aug 2026 – Present',
+  challenge: {
+    users: 'Astronaut crews on long-duration missions to Mars, with no doctor on board.',
+    constraints: [
+      { title: 'Far from Earth', text: 'A one-way signal between Earth and Mars takes 3–22 minutes, so help from a doctor takes time a crew may not have.' },
+      { title: 'Offline', text: 'No internet. Everything has to run on one small computer on board.' },
+      { title: 'Plain words', text: 'Crew members describe symptoms the way people really talk, not in medical terms.' },
+    ],
+  },
+  results: {
+    expected: [
+      'A working “virtual nurse” system with vital-sign sensors that helps astronauts assess symptoms',
+    ],
+    sofar: [
+      'Hardware architecture designed and full bill of materials built',
+      'Reverse-engineered a blood pressure monitor to find parts to reuse',
+      'Designed the blood pressure circuit, with a diode protecting against voltage spikes',
+      'Presented the hardware design at the project showcase',
+      'Assembly planned for winter break and Spring 2027',
+    ],
+  },
+  feedback: [
+    {
+      from: 'TODO: Who reviewed it? (your NASA HUNCH mentor, the PDR reviewers, showcase visitors)',
+      said: 'TODO: What feedback did you get at the PDR or showcase?',
+      changed: 'TODO: What did you revise in the design because of it?',
+    },
+  ],
+  reflection: 'TODO: What have you learned so far? For example: what reverse-engineering the blood pressure monitor taught you, why the diode matters, or what presenting alone at the showcase was like. 3–5 sentences.',
+  nextStep: 'Begin assembling the system over winter break, then finish assembly in Spring 2027.',
 }
 
 export default project

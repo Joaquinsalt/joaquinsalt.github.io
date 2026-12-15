@@ -729,6 +729,30 @@ a {
 }
 
 @media (max-width: 900px) {
+  .proj-two,
+  .constraints,
+  .info-grid,
+  .feedback {
+    grid-template-columns: 1fr;
+  }
+
+  .feedback {
+    gap: 0.3rem;
+  }
+
+  .feedback > p:not(.label) {
+    margin-bottom: 0.6rem;
+  }
+
+  .update-rows div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .site-footer {
+    padding: 1.5rem 1.25rem 2rem;
+  }
+
   .contact-resume {
     margin: 0;
   }
@@ -966,6 +990,250 @@ a {
 
 .doc-updated {
   margin-top: 0.6rem;
+}
+
+/* ---------- Text not written yet ("TODO" in the data files) ---------- */
+.to-fill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  border: 2px dashed var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.to-fill .label {
+  margin: 0;
+}
+
+/* ---------- Extra project sections ---------- */
+.proj-two {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+}
+
+.proj-two .overview {
+  margin-top: 0;
+}
+
+.question p,
+.next-step p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.constraints,
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.constraints h3,
+.info-card h3,
+.skill-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.constraints .small,
+.info-card .small {
+  margin: 0;
+}
+
+.result-list {
+  margin: 0;
+  padding: 1rem 1.25rem 1rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.result-list li::marker {
+  color: var(--gold);
+}
+
+.feedback-list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.feedback {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.6rem 1.25rem;
+  align-items: start;
+}
+
+.feedback > .label {
+  margin: 0.15rem 0 0;
+}
+
+.feedback > p:not(.label) {
+  margin: 0;
+}
+
+.credit {
+  opacity: 0.8;
+}
+
+/* ---------- About / Activities / Resume cards ---------- */
+.info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.info-link {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+
+.info-link:hover {
+  color: var(--gold-bright);
+}
+
+.section-list .info-card:hover,
+.section-list .info-card {
+  transform: none;
+}
+
+.note {
+  margin-top: 1rem;
+}
+
+/* Educational journey and update log: a vertical trace with a via per stop */
+.journey {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.journey::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  width: 5px;
+  border-radius: 3px;
+  background: #203f66;
+}
+
+.journey li {
+  position: relative;
+}
+
+.journey .tl-via {
+  left: -2rem;
+  top: 2px;
+  background: var(--gold);
+}
+
+.journey h3 {
+  margin: 0.2rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.journey .small {
+  margin: 0;
+  max-width: 44rem;
+}
+
+.update-rows {
+  margin: 0.5rem 0 0;
+  display: grid;
+  gap: 0.4rem;
+  max-width: 52rem;
+}
+
+.update-rows div {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 1rem;
+}
+
+.update-rows dt {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--gold);
+}
+
+.update-rows dd {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+/* Skills page */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.skill-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.skill-card a {
+  font-size: 0.9rem;
+  color: var(--gold);
+}
+
+.skill-card a:hover {
+  color: var(--gold-bright);
+}
+
+/* Footer on every page */
+.site-footer {
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  padding: 1.5rem 3rem 2.5rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.site-footer a {
+  color: var(--muted);
+}
+
+.site-footer a:hover {
+  color: var(--gold-bright);
+}
+
+.site-footer p {
+  margin: 0;
 }
 
 /* ---------- PCB traces behind the page (desktop) ---------- */

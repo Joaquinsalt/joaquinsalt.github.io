@@ -30,6 +30,8 @@ const project: ProjectInfo = {
   mainPhoto: { shows: 'Photo: your finished PC, ideally with the side panel off', caption: 'My PC build.' },
   photos: [],
   dates: 'Dec 2025',
+  reflection: 'TODO: What did building your own PC teach you, for example about how an SSD works? 3–5 sentences.',
+  nextStep: 'TODO: What would you upgrade or build next?',
 }
 
 export default project

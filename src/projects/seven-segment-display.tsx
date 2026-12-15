@@ -40,6 +40,8 @@ const project: ProjectInfo = {
     { src: simulationTest, shows: 'Testing the circuit in the Arduino microcontroller simulation', caption: 'Testing the circuit in simulation.' },
   ],
   dates: 'Nov 2024 – Jan 2025',
+  reflection: 'TODO: What did you learn building this? For example: Boolean algebra, or debugging a breadboard full of wires. What would you do differently? 3–5 sentences.',
+  nextStep: 'TODO: How does this project lead into your next one (for example, the 8-bit CPU)?',
 }
 
 export default project

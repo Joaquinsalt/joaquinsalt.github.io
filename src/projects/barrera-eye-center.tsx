@@ -41,6 +41,8 @@ const project: ProjectInfo = {
     // { shows: 'Photo: one of the office PCs you planned', caption: 'One of the PCs I planned for the office.' },
   ],
   dates: 'Jun – Jul 2025; Jun – Jul 2026',
+  reflection: 'TODO: What did this job teach you? For example: working with customers and a clinic team, or troubleshooting hardware for coworkers. 3–5 sentences.',
+  nextStep: 'TODO: How will you use what you learned here (or are you going back next summer)?',
 }
 
 export default project

@@ -6,18 +6,13 @@ import Section from './pages/Section.tsx'
 import Project from './pages/Project.tsx'
 import Resume from './pages/Resume.tsx'
 import Contact from './pages/Contact.tsx'
+import About from './pages/About.tsx'
+import Activities from './pages/Activities.tsx'
+import Skills from './pages/Skills.tsx'
+import Updates from './pages/Updates.tsx'
+import Footer from './components/Footer.tsx'
 import { sections } from './data/sections.ts'
 import { allProjects } from './data/projectData.ts'
-
-const Placeholder = ({ title }: { title: string }) => (
-  <main className="page"><h1>{title}</h1><p>Coming soon.</p></main>
-)
-
-/* Pages that aren't built yet */
-const pages = [
-  ['about', 'About Me and Goals'],
-  ['activities', 'Activities, Leadership and Service'],
-]
 
 export default function App() {
   return (
@@ -36,10 +31,12 @@ export default function App() {
         ))}
         <Route path="/resume" element={<Resume />} />
         <Route path="/contact" element={<Contact />} />
-        {pages.map(([path, title]) => (
-          <Route key={path} path={`/${path}`} element={<Placeholder title={title} />} />
-        ))}
+        <Route path="/about" element={<About />} />
+        <Route path="/activities" element={<Activities />} />
+        <Route path="/skills" element={<Skills />} />
+        <Route path="/updates" element={<Updates />} />
       </Routes>
+      <Footer />
     </>
   )
 }

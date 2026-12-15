@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import PcbTraces from '../components/pcbTraces.tsx'
 import PdfViewer from '../components/PdfViewer.tsx'
 import { PAGE_ELEMENTS, PAGE_TRACES } from '../traces/pageTraces.ts'
-import { documents, resumeIntro } from '../data/resumeData.ts'
+import { documents, resumeIntro, credentials } from '../data/resumeData.ts'
 
 /* Resume page. Which documents show is set in src/data/resumeData.ts. */
 
@@ -44,6 +44,21 @@ export default function Resume() {
           {doc ? <PdfViewer key={doc.file} url={url} title={doc.title} /> : <p>No documents yet.</p>}
           {doc?.updated && <p className="doc-updated small">Last updated {doc.updated}</p>}
         </section>
+
+        {credentials.length > 0 && (
+          <section>
+            <h2 className="label">Credentials</h2>
+            <div className="info-grid">
+              {credentials.map((c) => (
+                <div key={c.title} className="card info-card">
+                  <p className="label small-label">{c.kind} · {c.when}</p>
+                  <h3>{c.title}</h3>
+                  {c.detail && <p className="small">{c.detail}</p>}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
     </div>
   )

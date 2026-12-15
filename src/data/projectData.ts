@@ -10,6 +10,10 @@ import type { Status } from './homeData.ts'
                         -> /projects/robot-arm. It shows up on its list by itself.
    To REMOVE a project: delete its file.
    Files starting with _ are ignored (that's how the template stays hidden).
+
+   Not written yet? Start the text with TODO, e.g.
+     reflection: 'TODO: What did you learn?'
+   It shows on the page as a dashed "To fill in" box until you replace it.
    ========================================================================== */
 
 export type Item = { title: string; text: string }
@@ -21,8 +25,12 @@ export type Photo = {
   src?: string       // the imported photo; leave out to show a placeholder box
   fit?: 'cover' | 'contain' // 'contain' = show the whole image, no cropping (good for diagrams)
   focus?: string     // which part stays in view when it crops, e.g. 'top' or 'center 20%'
+  credit?: string    // who took it, if not you, e.g. 'NASA HUNCH'
 }
 export type Milestone = { when: string; what: string; done: boolean }
+
+/* Mentor / reviewer feedback, and what you changed because of it */
+export type Feedback = { from: string; said: string; changed: string }
 
 /* The list pages a project can appear on (set up in src/data/sections.ts) */
 export type SectionKey = 'research' | 'experience' | 'hunch' | 'projects'
@@ -48,6 +56,18 @@ export type ProjectInfo = {
   mainPhoto?: Photo        // the big photo near the top
   photos: Photo[]        // the gallery (leave empty to hide)
   Extra?: ComponentType  // optional: your own JSX section, shown after "What I did"
+
+  /* Every page ends with these two (the rubric's "what I learned -> next step") */
+  reflection: string     // "What I learned": a few sentences in your own words
+  nextStep: string       // your next specific step
+
+  /* Optional sections, mainly for research and NASA HUNCH (leave out to hide) */
+  question?: string      // research question you're trying to answer
+  purpose?: string       // why it matters, written for someone outside the lab
+  methods?: Fact[]       // methods and tools
+  challenge?: { users: string; constraints: Item[] } // who it's for, and the limits you design within
+  results?: { expected: string[]; sofar: string[] } // keeps goals separate from actual results
+  feedback?: Feedback[]  // mentor / reviewer feedback and the revisions you made
 }
 
 /* What the site adds for you: the address, made from the file name */

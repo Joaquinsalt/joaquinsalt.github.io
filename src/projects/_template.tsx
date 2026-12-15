@@ -35,9 +35,21 @@ const project: ProjectInfo = {
   timeline: [
     { when: 'Month 2027', what: 'Started', done: true },
   ],
-  mainPhoto: { shows: 'Photo: what the main photo should show', caption: 'Caption under the photo.' },
+  mainPhoto: { shows: 'Photo: what the main photo should show', caption: 'Caption: what it shows, what you did, why it matters.' }, // add credit: 'Name' if someone else took it
   photos: [],
   Extra, // delete this line if you deleted Extra above
+
+  // Every page needs these two. Start with TODO to show a "To fill in" box until you write it.
+  reflection: 'TODO: What did you learn? 3–5 sentences.',
+  nextStep: 'TODO: Your next specific step.',
+
+  // Optional sections (delete any you don't need):
+  // purpose: 'Why it matters, for someone outside the lab.',
+  // question: 'Your research question.',
+  // methods: [{ label: 'Tools', text: '...' }],
+  // challenge: { users: 'Who it is for', constraints: [{ title: 'Limit', text: '...' }] },
+  // results: { expected: ['Goal'], sofar: ['What is actually done'] },
+  // feedback: [{ from: 'Mentor', said: 'What they said', changed: 'What I changed' }],
 }
 
 export default project

@@ -29,6 +29,8 @@ const project: ProjectInfo = {
   mainPhoto: { shows: 'Photo: your team working on the EDD project', caption: 'Our EDD team at work.' },
   photos: [],
   dates: 'Aug 2026 – Present',
+  reflection: 'TODO: What have you learned so far from the design process and working in a team of four? 3–5 sentences.',
+  nextStep: 'TODO: What is your team’s next step in the design process?',
 }
 
 export default project

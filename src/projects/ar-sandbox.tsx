@@ -35,6 +35,9 @@ const project: ProjectInfo = {
     { shows: 'Photo: your team with the finished sandbox', caption: 'Our team with the finished sandbox.' },
   ],
   dates: 'Aug 2026 – Sep 2026',
+  purpose: 'TODO: What is the AR sandbox for? Who uses it at Nerdvana STEM, and what does it teach them? (The rubric asks for your educational technology work here.)',
+  reflection: 'TODO: What did you learn as the team’s hardware engineer? What would you do differently? 3–5 sentences.',
+  nextStep: 'TODO: What comes next: a skill you want to build from this, or a follow-up project?',
 }
 
 export default project

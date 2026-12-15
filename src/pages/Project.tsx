@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import PcbTraces from '../components/pcbTraces.tsx'
 import StatusPill from '../components/StatusPill.tsx'
+import ToFill from '../components/ToFill.tsx'
 import { PROJECT_ELEMENTS, PROJECT_TRACES } from '../traces/projectTraces.ts'
 import { groupsOf, sectionOf } from '../data/sections.ts'
 import type { Photo, ProjectPage } from '../data/projectData.ts'
@@ -22,7 +23,10 @@ function PhotoBox({ photo, big = false }: { photo: Photo; big?: boolean }) {
           <span>{photo.shows}</span>
         </div>
       )}
-      <figcaption>{photo.caption}</figcaption>
+      <figcaption>
+        {photo.caption}
+        {photo.credit && <span className="credit"> Photo: {photo.credit}</span>}
+      </figcaption>
     </figure>
   )
 }
@@ -80,6 +84,54 @@ export default function Project({ project: p }: { project: ProjectPage }) {
           </div>
         </section>
 
+        {/* Research: why it matters, the question, and how */}
+        {(p.purpose || p.question) && (
+          <section className="proj-two">
+            {p.purpose && (
+              <div>
+                <h2 className="label">Why it matters</h2>
+                <ToFill text={p.purpose} className="overview" />
+              </div>
+            )}
+            {p.question && (
+              <div>
+                <h2 className="label">Research question</h2>
+                <div className="card question"><ToFill text={p.question} /></div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {p.methods && (
+          <section>
+            <h2 className="label">Methods and tools</h2>
+            <dl className="card parts">
+              {p.methods.map((f) => (
+                <div key={f.label}>
+                  <dt className="label small-label">{f.label}</dt>
+                  <dd><ToFill text={f.text} as="span" /></dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {/* NASA HUNCH: who it's for and the limits */}
+        {p.challenge && (
+          <section>
+            <h2 className="label">The challenge</h2>
+            <p className="overview"><strong>Users:</strong> {p.challenge.users}</p>
+            <div className="constraints">
+              {p.challenge.constraints.map((c) => (
+                <div key={c.title} className="card">
+                  <h3>{c.title}</h3>
+                  <p className="small">{c.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {p.items.length > 0 && (
         <section>
           <h2 className="label">What I did</h2>
@@ -111,6 +163,42 @@ export default function Project({ project: p }: { project: ProjectPage }) {
           </section>
         )}
 
+        {/* Goals vs. what's actually done, kept apart */}
+        {p.results && (
+          <section className="proj-two">
+            <div>
+              <h2 className="label">What we’re aiming for</h2>
+              <ul className="card result-list">
+                {p.results.expected.map((r) => <li key={r}>{r}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h2 className="label">Done so far</h2>
+              <ul className="card result-list done">
+                {p.results.sofar.map((r) => <li key={r}>{r}</li>)}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {p.feedback && (
+          <section>
+            <h2 className="label">Feedback and revisions</h2>
+            <div className="feedback-list">
+              {p.feedback.map((f, i) => (
+                <div key={i} className="card feedback">
+                  <p className="label small-label">From</p>
+                  <ToFill text={f.from} />
+                  <p className="label small-label">What they said</p>
+                  <ToFill text={f.said} />
+                  <p className="label small-label">What I changed</p>
+                  <ToFill text={f.changed} />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {p.timeline.length > 0 && (
         <section>
           <h2 className="label">Timeline</h2>
@@ -135,6 +223,18 @@ export default function Project({ project: p }: { project: ProjectPage }) {
           </div>
         </section>
         )}
+
+        {/* Every page ends with what I learned and what's next */}
+        <section className="proj-two reflect">
+          <div>
+            <h2 className="label">What I learned</h2>
+            <ToFill text={p.reflection} className="overview" />
+          </div>
+          <div>
+            <h2 className="label">Next step</h2>
+            <div className="card next-step"><ToFill text={p.nextStep} /></div>
+          </div>
+        </section>
 
         {next && section && (
           <nav className="proj-next" aria-label={`Next in ${section.label}`}>
