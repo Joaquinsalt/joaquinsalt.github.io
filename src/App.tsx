@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar.tsx'
+import ScrollToTop from './components/ScrollToTop.tsx'
 import Home from './pages/Home.tsx'
 import Section from './pages/Section.tsx'
 import Project from './pages/Project.tsx'
@@ -21,6 +22,7 @@ const pages = [
 export default function App() {
   return (
     <>
+      <ScrollToTop />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home/>} />
