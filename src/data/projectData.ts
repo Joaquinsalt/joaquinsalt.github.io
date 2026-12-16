@@ -12,7 +12,7 @@ import type { Status } from './homeData.ts'
    Files starting with _ are ignored (that's how the template stays hidden).
 
    Not written yet? Start the text with TODO, e.g.
-     reflection: 'TODO: What did you learn?'
+     reflection: 'TODO What did you learn?'
    It shows on the page as a dashed "To fill in" box until you replace it.
    ========================================================================== */
 
