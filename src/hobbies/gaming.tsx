@@ -17,8 +17,7 @@ const hobby: HobbyInfo = {
   favorites: [`Subnautica`, `Portal`, `Legend of Zelda: Breath of Wild & Tears of Kingdom`, `Pokemon Unbound (fan game)`, `Trying to play every main game in the Pokemon franchise streak`],
   items: [
     { title: `Fantasy and open world games`,
-      text: `TODO: What do you like about fantasy games: the worlds, the stories, the combat?
-        I love games with alot of skill trees or similar system and that are open world. It is just fasinating how our hardware and developors are capable 
+      text: `I love games with alot of skill trees or similar system and that are open world. It is just fasinating how our hardware and developors are capable 
         of creating these graphics and gameplay. I just enjoy grinding a character out while doing the sidequests before the main story,
         and experimenting with different game mechanics like building multiple bases in Subnautica and just building not even focusing on the story or 
         the satisfaction from leveling up a character or getting a cool new item.  

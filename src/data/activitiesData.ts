@@ -33,14 +33,11 @@ export const leadership: Activity[] = [
 ]
 
 export const clubs: Activity[] = [
-  // { name: 'Technology Student Association (TSA)', role: 'Member', when: '2023 – 2024', shows: 'TODO: What did you do in TSA, and what skill did it build? One example.' },
-  // { name: 'HYPE', role: 'Member', when: '2023 – 2025', shows: 'TODO: What is HYPE, what did you do there, and what did it teach you?' },
-  // { name: 'Engineering Club', role: 'Member', when: '2023 – 2025', shows: 'TODO: What did you build or do in Engineering Club? One example.' },
-  // { name: 'Archery', role: 'Non-school activity', when: '2023 – 2025', shows: 'TODO: What did archery teach you (focus, patience, practice)? One example.' },
+  // { name: 'Technology Student Association (TSA)', role: 'Member', when: '2023 – 2024', shows: 'TODO:' },
 ]
 
 /* Shown under the clubs */
-export const clubsNote = 'I left school clubs in 2025 to prioritize my dual enrollment schedule at UTRGV.'
+// export const clubsNote = 'I left school clubs in 2025 to prioritize my dual enrollment schedule at UTRGV.'
 
 /* Volunteering / community service. Add entries here when you have them; the section hides while it's empty. */
 export const service: Activity[] = []
