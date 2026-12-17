@@ -39,7 +39,7 @@ const project: ProjectInfo = {
     layers work.
   `,
   reflection: 'I learned how to read documentation as the documentation for this project was very not good.',
-  nextStep: 'I want to get better at using the terminal.',
+  nextStep: 'I want to get better at using the terminal. Getting a certifcation in Bash or Git',
 }
 
 export default project

@@ -33,7 +33,7 @@ const project: ProjectInfo = {
   mainPhoto: { shows: 'Image: your CPU architecture diagram', caption: 'The CPU’s architecture.' },
   photos: [],
   dates: 'Aug 2026 – Present',
-  reflection: `TODO: What have you learned so far from researching instruction sets and datapaths? What surprised you or was hardest to understand? 3–5 sentences.
+  reflection: `
     Everything is just boolean algerbra in the end is what suprised me the most,calculating where light goes is just an alu in the end. I have also found that FPGA boards
     existed and the different types of HDL such as Verilog, System verilog, and VHDL that people use. Another thing I learned was building my own logic gates from transistors and how to construct a half adder
     I have found different architectures intresting, mainly NCL and Neuromorphic CPU architectures. 
