@@ -40,7 +40,7 @@ const project: ProjectInfo = {
     { title: `Bill of materials`,
       text: `Built the prototype’s bill of materials: 4 gateways and 10 card beacons, $456 total.` },
     { title: `CAD design`,
-      text: `As lead CAD designer, I’m designing the badge holder and the gateway wall mount, to be 3D printed and fit-checked in the spring.` },
+      text: `As lead CAD designer, I designed the badge holder and the gateway wall mount, which will be 3D printed and fit-checked in the spring.` },
     { title: `Comparing ideas`,
       text: `With my team, compared five ideas (Wi-Fi phone tracking, RFID door readers, QR check-in, cameras with face ID, and Bluetooth badges) and scored existing products in a decision matrix. AtlasPoint scored highest, 25 out of 30.` },
   ],
@@ -60,14 +60,16 @@ const project: ProjectInfo = {
       `Researched the problem, existing products and a related patent`,
       `Chose the design with a decision matrix`,
       `Chose the hardware and built the bill of materials`,
-      `Started the CAD for the badge holder and gateway mount`,
+      `Finished the CAD for the badge holder and gateway mount`,
+      `Hardware complete; only the software is left`,
     ],
   },
   skills: ['Hardware research', 'Bill of materials', 'CAD modeling', 'Bluetooth Low Energy (BLE)', 'Engineering design process', 'Teamwork'],
   timeline: [
     { when: `Aug 2026`, what: `Formed team HEILOS and started researching the problem`, done: true },
     { when: `Dec 2026`, what: `Presented our research, design and bill of materials`, done: true },
-    { when: `Jan 2027`, what: `Order the gateways and badges; finish the CAD for the holder and mount`, done: false },
+    { when: `Dec 2026`, what: `Finished the hardware: parts chosen, bill of materials and CAD complete`, done: true },
+    { when: `Spring 2027`, what: `Software: set up the gateways and server and build the live map dashboard`, done: false },
     { when: `Spring 2027`, what: `Install in a test wing; test accuracy, speed and battery; present final results`, done: false },
   ],
   // No photos yet. When you have one, remove the // from the line below and point src at it.
@@ -78,7 +80,7 @@ const project: ProjectInfo = {
   ],
   dates: `Aug 2026 – Present`,
   reflection: `Researching the hardware taught me to compare parts against our design criteria (accuracy, cost, coverage and privacy) instead of picking the first option I found. I learned that Bluetooth signal strength (RSSI) drops with distance and through walls, which is why AtlasPoint puts a gateway in every room and picks the one that hears each badge the strongest. Leading the CAD design taught me to design around real part dimensions, so the badge holder and gateway mount actually fit when we 3D print them.`,
-  nextStep: `Finish the CAD for the badge holder and gateway mount, then install and test AtlasPoint in a test wing in Spring 2027.`,
+  nextStep: `With the hardware done, our team is moving on to the software: setting up the gateways and server and building the live map dashboard. Then we’ll install and test AtlasPoint in a test wing in Spring 2027.`,
 }
 
 export default project
