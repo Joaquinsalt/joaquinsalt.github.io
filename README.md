@@ -38,6 +38,6 @@ Colors are defined as variables at the top of `src/styles/index.css`. The phone 
 | NASA HUNCH | Complete |
 | Projects and Technical Skills | Complete |
 | Resume and Credentials | Complete |
-| Activities, Leadership and Service | WIP|
+| Activities, Leadership and Service | Complete|
 | Contact | Complete|
 
