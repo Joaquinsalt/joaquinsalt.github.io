@@ -33,12 +33,8 @@ const project: ProjectInfo = {
   mainPhoto: { shows: 'Image: your CPU architecture diagram', caption: 'The CPU’s architecture.' },
   photos: [],
   dates: 'Aug 2026 – Present',
-  reflection: `
-    Everything is just boolean algerbra in the end is what suprised me the most,calculating where light goes is just an alu in the end. I have also found that FPGA boards
-    existed and the different types of HDL such as Verilog, System verilog, and VHDL that people use. Another thing I learned was building my own logic gates from transistors and how to construct a half adder
-    I have found different architectures intresting, mainly NCL and Neuromorphic CPU architectures. 
-  `,
-  nextStep: 'Decide on an instruction set and make a flowchart diagram. Then find a FPGA board and get it.',
+  reflection: `What surprised me most is that everything a computer does comes down to Boolean algebra. Even calculating how light bounces in a video game is just arithmetic done by ALUs (arithmetic logic units). I also learned that FPGA boards exist, which let you build your own digital circuits in real hardware, and that people describe those circuits with hardware description languages (HDLs) like Verilog, SystemVerilog and VHDL. I learned how to build logic gates out of transistors and how to combine gates into a half adder. I also find other CPU architectures interesting, especially NCL (asynchronous) and neuromorphic designs.`,
+  nextStep: `Choose an instruction set and draw a block diagram of the CPU’s datapath, then get an FPGA board to build it on.`,
 }
 
 export default project

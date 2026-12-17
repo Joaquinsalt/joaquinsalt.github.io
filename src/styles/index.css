@@ -503,11 +503,13 @@ a {
   margin: 0;
 }
 
-.photo-box img {
+.photo-box img,
+.photo-box video {
   background: var(--card);
 }
 
 .photo-box img,
+.photo-box video,
 .placeholder {
   display: block;
   width: 100%;
@@ -517,6 +519,7 @@ a {
 }
 
 .photo-box.big img,
+.photo-box.big video,
 .photo-box.big .placeholder {
   aspect-ratio: auto;
   height: clamp(240px, 28vw, 360px);
@@ -798,6 +801,7 @@ a {
   }
 
   .photo-box.big .placeholder,
+  .photo-box.big video,
   .photo-box.big img {
     height: auto;
     aspect-ratio: 4 / 3;

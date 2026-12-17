@@ -4,7 +4,7 @@ import WorkChip from '../components/Workchip.tsx'
 import PcbTraces from '../components/pcbTraces.tsx'
 import { HOME_ELEMENTS, HOME_TRACES } from '../traces/homeTraces.ts'
 import { words, overview, goals, works} from '../data/homeData.ts'
-import profilePhoto from '../assets/pfp.png'
+import profilePhoto from '../assets/profile/headshot.webp'
 
 export default function Home() {
   return (

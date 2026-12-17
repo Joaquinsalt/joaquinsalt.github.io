@@ -1,6 +1,6 @@
 import type { ProjectInfo } from '../data/projectData.ts'
-// Your CAD drawing from the EDD slides (12/7/2026). To show it, remove the // here AND on the cadDrawing photo line below.
-// import cadDrawing from '../assets/EDD26-27/cadDrawing.png'
+// My CAD drawing from the EDD slides (12/7/2026)
+import cadDrawing from '../assets/edd-atlaspoint/cad-drawing.webp'
 
 /* Engineering Design and Development (EDD): AtlasPoint
    Page address: /projects/edd   (the file name is the last part of the address) */
@@ -73,11 +73,11 @@ const project: ProjectInfo = {
   // No photos yet. When you have one, remove the // from the line below and point src at it.
   // mainPhoto: { shows: `Photo: your team with a badge or gateway prototype`, caption: `Team HEILOS working on AtlasPoint.` },
   photos: [
-    // { src: cadDrawing, fit: 'contain', shows: `Joaquin’s CAD drawing for AtlasPoint, with top, side and 3D views and dimensions in millimeters`, caption: `My CAD drawing for AtlasPoint (Dec 7, 2026).` },
+    { src: cadDrawing, fit: 'contain', shows: `Joaquin’s CAD drawing for AtlasPoint, with top, side and 3D views and dimensions in millimeters`, caption: `My CAD drawing for AtlasPoint (Dec 7, 2026).` },
     // { shows: `Screenshot: your CAD model of the badge holder or gateway mount`, caption: `My CAD design for the gateway mount.` },
   ],
   dates: `Aug 2026 – Present`,
-  reflection: `TODO: What have you learned so far? For example: how you picked the gateway and beacon, what you learned about Bluetooth signal strength, or what designing the CAD taught you. 3–5 sentences.`,
+  reflection: `Researching the hardware taught me to compare parts against our design criteria (accuracy, cost, coverage and privacy) instead of picking the first option I found. I learned that Bluetooth signal strength (RSSI) drops with distance and through walls, which is why AtlasPoint puts a gateway in every room and picks the one that hears each badge the strongest. Leading the CAD design taught me to design around real part dimensions, so the badge holder and gateway mount actually fit when we 3D print them.`,
   nextStep: `Finish the CAD for the badge holder and gateway mount, then install and test AtlasPoint in a test wing in Spring 2027.`,
 }
 

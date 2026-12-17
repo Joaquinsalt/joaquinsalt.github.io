@@ -1,11 +1,16 @@
 import type { Photo } from '../data/projectData.ts'
 
-/* A photo, or a placeholder box that says what photo should go there. */
+/* A photo, a video, or a placeholder box that says what photo should go there.
+   Used by the project pages and the interest pages. */
 export default function PhotoBox({ photo, big = false }: { photo: Photo; big?: boolean }) {
+  const fit = { objectFit: photo.fit ?? 'cover', objectPosition: photo.focus ?? 'center' } as const
   return (
     <figure className={big ? 'photo-box big' : 'photo-box'}>
-      {photo.src ? (
-        <img src={photo.src} alt={photo.shows} style={{ objectFit: photo.fit ?? 'cover', objectPosition: photo.focus ?? 'center' }} />
+      {photo.video ? (
+        // only downloads when someone presses play, so it doesn't slow the page down
+        <video src={photo.video} poster={photo.src} controls muted loop playsInline preload="none" aria-label={photo.shows} style={fit} />
+      ) : photo.src ? (
+        <img src={photo.src} alt={photo.shows} loading={big ? 'eager' : 'lazy'} style={fit} />
       ) : (
         <div className="placeholder" role="img" aria-label={photo.shows}>
           <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">

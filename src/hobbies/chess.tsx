@@ -10,27 +10,22 @@ const hobby: HobbyInfo = {
   facts: [
     { label: `Type`, text: `Personal interest` },
     { label: `Started`, text: `August 8, 2024` },
-    { label: `Chess.com Rating`, text: `838` },
-    { label: `Lichess Rating`, text: `917` },
+    { label: `Chess.com rating`, text: `838` },
+    { label: `Lichess rating`, text: `917` },
   ],
-  overview: `I started playing chess on August 8, 2024. My current Chess.com rating is 838.`,
+  overview: `I started playing chess on August 8, 2024. My current ratings are 838 on Chess.com and 917 on Lichess. (The two sites calculate ratings differently, so the numbers don’t compare directly.)`,
   items: [
     { title: `How I play`,
-      text: `I play Blitz and Rapid games online Chess.com and Lichess. I love to watch Daniel Naroditsky's videos on chess and it is my main source of learning `},
+      text: `I play blitz and rapid games online on Chess.com and Lichess. Daniel Naroditsky’s videos are my main way of learning.` },
     { title: `Getting better`,
-      text: `Every game I play I try to maintain a consistent opening and after I finish I like to analyze it with Lichess and see what would happen if I played other moves. 
-      I also do Blitz for pattern recignition as it makes you think on the spot and doing puzzles specifcally to the openings or positions I encountered or used to ensure I don't mess up next time.
-      ` },
-    { title: `Favorite opening`,
-      text: `The Italian and kings pawn opening are my favorite as a begineer. The four knights game is also good` },
+      text: `I try to play the same openings every game. After each game, I analyze it on Lichess to see what would have happened if I had played different moves. I play blitz to build pattern recognition, since it makes you think on the spot, and I do puzzles based on the openings and positions I ran into, so I don’t make the same mistake next time.` },
+    { title: `Favorite openings`,
+      text: `As a beginner, my favorites are king’s pawn openings (starting with 1.e4), especially the Italian Game and the Four Knights Game.` },
     // { title: `A game I’m proud of`,
     //   text: `` },
   ],
-  next: `My rating goal is to be a 1000 by the summer.`,
-  reflection: `Chess can be very stressful when you are running low on time or having to calculate a posistion you have never been in before.
-    It has taught me to think under pressure and the importance of planning. It also teaches what you do next, which is constant study. 
-    This can be applied to engineering in general, where it is an iretaive process, you continue even if your starting prototype is not the best.
-  `,
+  next: `Reach a 1000 rating by summer 2027.`,
+  reflection: `Chess can be stressful when you’re low on time or have to calculate a position you’ve never seen before. It has taught me to think under pressure and the importance of planning, and that getting better means constant study. The same is true in engineering: it’s an iterative process, and you keep going even when your first prototype isn’t the best.`,
   // When you have photos, remove the // from these lines and add src.
   // mainPhoto: { shows: `Screenshot: a game you’re proud of, or your rating graph`, caption: `My rating since I started.` },
   photos: [

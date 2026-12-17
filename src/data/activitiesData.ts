@@ -33,7 +33,7 @@ export const leadership: Activity[] = [
 ]
 
 export const clubs: Activity[] = [
-  // { name: 'Technology Student Association (TSA)', role: 'Member', when: '2023 – 2024', shows: 'TODO:' },
+  // { name: 'Technology Student Association (TSA)', role: 'Member', when: '2023 – 2024', shows: 'TODO' },
 ]
 
 /* Shown under the clubs */

@@ -27,7 +27,7 @@ export const strengths: AboutCard[] = [
 
 /* What I value */
 export const values: AboutCard[] = [
-  { title: 'Teamwork', text: 'In my opinion working with a good team makes the best projects. Whether it be jumping off your teammates in a presentation or creating new ideas after talking to eachother.' },
+  { title: 'Teamwork', text: `I believe working with a good team makes the best projects, whether that’s building off my teammates’ points during a presentation or coming up with new ideas by talking things through together.` },
 ]
 
 /* Educational journey, oldest first */

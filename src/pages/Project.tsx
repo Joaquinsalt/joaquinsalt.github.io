@@ -2,34 +2,13 @@ import { Link } from 'react-router-dom'
 import PcbTraces from '../components/pcbTraces.tsx'
 import StatusPill from '../components/StatusPill.tsx'
 import ToFill from '../components/ToFill.tsx'
+import PhotoBox from '../components/PhotoBox.tsx'
 import { PROJECT_ELEMENTS, PROJECT_TRACES } from '../traces/projectTraces.ts'
 import { groupsOf, sectionOf } from '../data/sections.ts'
-import type { Photo, ProjectPage } from '../data/projectData.ts'
+import type { ProjectPage } from '../data/projectData.ts'
 
 /* One template for every project page (UTRGV research, NASA HUNCH, AR Sandbox).
    The words for each page are in that project's own file in src/projects/. */
-
-/* A photo, or a placeholder box that says what photo should go there. */
-function PhotoBox({ photo, big = false }: { photo: Photo; big?: boolean }) {
-  return (
-    <figure className={big ? 'photo-box big' : 'photo-box'}>
-      {photo.src ? (
-        <img src={photo.src} alt={photo.shows} style={{ objectFit: photo.fit ?? 'cover', objectPosition: photo.focus ?? 'center' }} />
-      ) : (
-        <div className="placeholder" role="img" aria-label={photo.shows}>
-          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7h3l2-2h6l2 2h3v12H4z M12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7" />
-          </svg>
-          <span>{photo.shows}</span>
-        </div>
-      )}
-      <figcaption>
-        {photo.caption}
-        {photo.credit && <span className="credit"> Photo: {photo.credit}</span>}
-      </figcaption>
-    </figure>
-  )
-}
 
 export default function Project({ project: p }: { project: ProjectPage }) {
   const Extra = p.Extra

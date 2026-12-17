@@ -12,7 +12,7 @@ import type { Status } from './homeData.ts'
    Files starting with _ are ignored (that's how the template stays hidden).
 
    Not written yet? Start the text with TODO, e.g.
-     reflection: 'TODO What did you learn?'
+     reflection: `TODO: What did you learn?`
    It shows on the page as a dashed "To fill in" box until you replace it.
    ========================================================================== */
 
@@ -26,6 +26,7 @@ export type Photo = {
   fit?: 'cover' | 'contain' // 'contain' = show the whole image, no cropping (good for diagrams)
   focus?: string     // which part stays in view when it crops, e.g. 'top' or 'center 20%'
   credit?: string    // who took it, if not you, e.g. 'NASA HUNCH'
+  video?: string     // the imported video (.mp4); src is then the still shown before it plays
 }
 export type Milestone = { when: string; what: string; done: boolean }
 

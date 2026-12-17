@@ -1,8 +1,10 @@
 import type { ProjectInfo } from '../data/projectData.ts'
-import whiteboardWithTeammate from '../assets/UTRGVINTERNMAN26-27/drawingFirstFlowchartOnWhiteboardDraft2.jpg'
-import whiteboardFlowchart from '../assets/UTRGVINTERNMAN26-27/drawingFirstFlowchartOnWhiteboardDraft.jpeg'
-import meTyping from '../assets/UTRGVINTERNMAN26-27/meTyping.jpeg'
-import hardwareFlowchart from '../assets/UTRGVINTERNMAN26-27/flowChartHardware.png'
+import whiteboardWithTeammate from '../assets/research-vla/whiteboard-flowchart-with-teammate.webp'
+import whiteboardFlowchart from '../assets/research-vla/whiteboard-flowchart.webp'
+import meTyping from '../assets/research-vla/working-in-lab.webp'
+import hardwareFlowchart from '../assets/research-vla/hardware-flowchart.webp'
+import teamIntroduction from '../assets/research-vla/team-introduction-1.webp'
+import seniorPresentation from '../assets/research-vla/college-senior-presentation.webp'
 
 /* VLA-enabled 3D printing
    Page address: /research/vla-3d-printing   (the file name is the last part of the address) */
@@ -64,6 +66,8 @@ const project: ProjectInfo = {
     { src: meTyping,focus: 'center 28%', shows: 'Joaquin working at a desk in the lab with a laptop and notebook', caption: 'Working through the printer’s hardware plan in the lab.' },
     { src: whiteboardFlowchart, shows: 'Joaquin and a teammate at a whiteboard covered in the flowchart', caption: 'Planning how the parts of the printer connect.' },
     { src: hardwareFlowchart, fit: 'contain', shows: 'Flowchart of the printer’s hardware architecture', caption: 'The printer’s hardware architecture.' },
+    { src: teamIntroduction, shows: `Joaquin’s team, in matching shirts, introducing themselves to the UTRGV externship program and Los Alamos National Laboratory`, caption: `Introducing our team to the UTRGV externship program and Los Alamos National Laboratory (LANL).` },
+    { src: seniorPresentation, focus: 'center 30%', shows: `Joaquin and other students listening to a college senior explain their project`, caption: `Learning from a college senior’s project presentation.` },
   ],
   dates: 'Aug 2026 – Present',
   purpose:

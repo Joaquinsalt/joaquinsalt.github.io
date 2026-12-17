@@ -1,6 +1,6 @@
 import type { ProjectInfo } from '../data/projectData.ts'
-import lensEdgerOpen from '../assets/eyeDoc/lensecutter2.jpg'
-// import lensEdger from '../assets/eyeDoc/lensecutter1.jpg'
+import lensEdgerOpen from '../assets/eye-center/lens-edger-open.webp'
+// import lensEdger from '../assets/eye-center/lens-edger-closed.webp'
 
 /* Optical technician
    Page address: /experience/barrera-eye-center   (the file name is the last part of the address) */
@@ -41,10 +41,8 @@ const project: ProjectInfo = {
     // { shows: 'Photo: one of the office PCs you planned', caption: 'One of the PCs I planned for the office.' },
   ],
   dates: 'Jun – Jul 2025; Jun – Jul 2026',
-  reflection: `This job taught me how to think and work under pressure. for example when I got multiple glasses to make as they kept on piling on eachother, I would have to measure the lense, get their perscription,
-    and then use the lense edger, then put the lenses in.  Another thing I learned is patience as when a computer was running slow I was the one to troubleshoot the pproblem.
-  `,
-  nextStep: `I am using the patience that I gained when helping family with software or phone problems or doing my own electronics projects.`,
+  reflection: `This job taught me how to think and work under pressure. When orders piled up and I had several pairs of glasses to make at once, I still had to go step by step for each one: read the prescription, measure the lens, cut it on the lens edger, and fit the lenses into the frame. It also taught me patience: when a computer in the office was running slowly, I was the one who troubleshot the problem.`,
+  nextStep: `Keep using the patience I gained here when I help my family with software and phone problems, and in my own electronics projects.`,
 }
 
 export default project

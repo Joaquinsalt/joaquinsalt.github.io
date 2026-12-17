@@ -1,7 +1,7 @@
 import type { ProjectInfo } from '../data/projectData.ts'
-import finalProduct from '../assets/SevenSegmentDisplay/finalProductPhoto.jpeg'
-import progressBreadboard from '../assets/SevenSegmentDisplay/progressBreadboard.jpeg'
-import simulationTest from '../assets/SevenSegmentDisplay/testOnArduinoMCUSimulation.jpeg'
+import finalProduct from '../assets/seven-segment/final-circuit.webp'
+import progressBreadboard from '../assets/seven-segment/breadboard-in-progress.webp'
+import simulationTest from '../assets/seven-segment/simulation-test-1.webp'
 
 /* Seven-segment display
    Page address: /projects/seven-segment-display   (the file name is the last part of the address) */

@@ -1,9 +1,9 @@
 import type { ProjectInfo } from '../data/projectData.ts'
-import mePresenting from '../assets/HUNCH26-27/mePresenting.jpg'
-import allPeople from '../assets/HUNCH26-27/allPeople.jpg'
-import nasaTesting from '../assets/HUNCH26-27/myGroupLookingAtNASAEmployeeTestingItem.jpg'
-import brochureOutside from '../assets/HUNCH26-27/outsideBrochure.png'
-import brochureInside from '../assets/HUNCH26-27/brochure.png'
+import mePresenting from '../assets/nasa-hunch/showcase-presenting.webp'
+import allPeople from '../assets/nasa-hunch/showcase-group.webp'
+import nasaTesting from '../assets/nasa-hunch/nasa-employee-testing.webp'
+import brochureOutside from '../assets/nasa-hunch/brochure-outside.webp'
+import brochureInside from '../assets/nasa-hunch/brochure-inside.webp'
 
 /* Medical diagnostic system
    Page address: /hunch/medical-diagnostic-system   (the file name is the last part of the address) */
@@ -72,19 +72,17 @@ const project: ProjectInfo = {
   },
   feedback: [
     {
-      from: "Showcase visitors, students, and HUNCH people",
-      said: `[add from feedback]`,
-      changed: "We are now planning on putting the AI to a local cloud and making the hardware into a more compact design such as a watch.",
+      from: `Showcase visitors, other students and NASA HUNCH staff`,
+      said: `Add general medical information from trusted sources such as the Cleveland Clinic, Mayo Clinic, WebMD and the NIH. Connect the system to a smartwatch. Add voice input. Reach out to universities that research this kind of system. Bring the server to the next showcase so people can see a working example.`,
+      changed: `We now plan to run the AI on a local server instead of an online cloud service, and to make the hardware more compact, for example as a watch.`,
     },
   ],
-  reflection: `
-    I learned to see what we can reuse from other equipment to save money, such as taking apart the blood pressure monitor. I powered it while it was taken apart to see how each component interacted with each other.
+  reflection: `I learned to see what we can reuse from other equipment to save money, such as taking apart the blood pressure monitor. I powered it while it was taken apart to see how the components interacted with each other.
     I determined the most important components for an MVP (minimum viable product) are the motor, solenoid, and air pressure sensor.
     After that I tried to find a datasheet but couldn't, so I had to decide exactly what specs I needed, mainly the maximum voltage and current the motor needs, which I measured by supplying low power and using a multimeter.
     I also learned why diodes matter and must always be paired with motors: when a motor turns off it produces a voltage spike (back-EMF), and a flyback diode protects the circuit from it. Overall, I learned
-    why certain components matter, how to abstract hardware to the base level (seeing the components it absolutely needs to function), and debugging.  
-  `,
-  nextStep: 'Begin creating a wire diagram and assembling the system over winter break, then finish assembly in Spring 2027.',
+    why certain components matter, how to abstract hardware to the base level (seeing the components it absolutely needs to function), and debugging.`,
+  nextStep: `Create a wiring diagram and begin assembling the system over winter break, then finish assembly in Spring 2027.`,
 }
 
 export default project
