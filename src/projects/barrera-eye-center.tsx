@@ -41,8 +41,10 @@ const project: ProjectInfo = {
     // { shows: 'Photo: one of the office PCs you planned', caption: 'One of the PCs I planned for the office.' },
   ],
   dates: 'Jun – Jul 2025; Jun – Jul 2026',
-  reflection: 'TODO: What did this job teach you? For example: working with customers and a clinic team, or troubleshooting hardware for coworkers. 3–5 sentences.',
-  nextStep: 'TODO: How will you use what you learned here (or are you going back next summer)?',
+  reflection: `This job taught me how to think and work under pressure. for example when I got multiple glasses to make as they kept on piling on eachother, I would have to measure the lense, get their perscription,
+    and then use the lense edger, then put the lenses in.  Another thing I learned is patience as when a computer was running slow I was the one to troubleshoot the pproblem.
+  `,
+  nextStep: `I am using the patience that I gained when helping family with software or phone problems or doing my own electronics projects.`,
 }
 
 export default project

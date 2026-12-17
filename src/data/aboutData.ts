@@ -27,7 +27,7 @@ export const strengths: AboutCard[] = [
 
 /* What I value */
 export const values: AboutCard[] = [
-  { title: 'TODO: A value', text: 'TODO: Name 2–3 things you value (for example honesty, hard work, helping others learn) and one sentence on why, with an example.' },
+  { title: 'Teamwork', text: 'In my opinion working with a good team makes the best projects. Whether it be jumping off your teammates in a presentation or creating new ideas after talking to eachother.' },
 ]
 
 /* Educational journey, oldest first */

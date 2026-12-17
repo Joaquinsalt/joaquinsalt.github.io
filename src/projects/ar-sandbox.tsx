@@ -13,15 +13,15 @@ const project: ProjectInfo = {
   status: 'completed',
   facts: [
     { label: 'Where', text: 'Nerdvana STEM' },
-    { label: 'Role', text: 'Hardware engineer' },
+    { label: 'Role', text: 'Software developer' },
     { label: 'Team', text: 'Four members' },
     { label: 'Dates', text: 'Aug 2026 – Sep 2026' },
   ],
   overview:
-    `At Nerdvana STEM, I collaborated as the hardware engineer on a four-member team to develop an interactive augmented reality (AR) sandbox.`,
+    `At Nerdvana STEM, I collaborated as the software developer on a four-member team to develop an interactive augmented reality (AR) sandbox.`,
   items: [
-    { title: 'Hardware engineer',
-      text: 'Collaborated as the hardware engineer to develop an interactive augmented reality (AR) sandbox.' },
+    { title: 'Software developer',
+      text: 'Collaborated as the software developer to upgrade the software.' },
   ],
   skills: ['Hardware', 'Teamwork'],
   timeline: [
@@ -35,9 +35,11 @@ const project: ProjectInfo = {
     { shows: 'Photo: your team with the finished sandbox', caption: 'Our team with the finished sandbox.' },
   ],
   dates: 'Aug 2026 – Sep 2026',
-  purpose: 'TODO: What is the AR sandbox for? Who uses it at Nerdvana STEM, and what does it teach them? (The rubric asks for your educational technology work here.)',
-  reflection: 'TODO: What did you learn as the team’s hardware engineer? What would you do differently? 3–5 sentences.',
-  nextStep: 'TODO: What comes next: a skill you want to build from this, or a follow-up project?',
+  purpose: `The AR sanbox was a project to develop a plug in play AR sandbox to give to schools to inspire more students in STEM. It is a hands on example on how topological 
+    layers work.
+  `,
+  reflection: 'I learned how to read documentation as the documentation for this project was very not good.',
+  nextStep: 'I want to get better at using the terminal.',
 }
 
 export default project

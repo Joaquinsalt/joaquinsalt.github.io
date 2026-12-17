@@ -73,7 +73,7 @@ const project: ProjectInfo = {
   feedback: [
     {
       from: "Showcase visitors, students, and HUNCH people",
-      said: `TODO: What feedback did you get at the PDR or showcase?`,
+      said: `[add from feedback]`,
       changed: "We are now planning on putting the AI to a local cloud and making the hardware into a more compact design such as a watch.",
     },
   ],
