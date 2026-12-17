@@ -72,7 +72,7 @@ const project: ProjectInfo = {
   dates: 'Aug 2026 – Present',
   purpose:
     `Large 3D prints can run for many hours, and one bad layer can ruin the whole part. Our printer is built to find and fix printing mistakes while it prints: cameras capture every layer and a machine learning model checks each one for defects. The goal is a printer that performs on par with commercial printers such as Bambu Lab and Prusa.`,
-  question: 'Can an open-source Voron 2.4 printer that photographs every layer with three stereo depth cameras and runs a YOLO-based defect detector not only detect print failures (spaghetti,, layer shift,, warping,, blobbing) as reliably as the closed-source detection on Bambu Lab and Prusa printers,, but also respond by adjusting printer settings,, which those systems cannot do?',
+  question: 'Can an open-source Voron 2.4 printer that photographs every layer with three stereo depth cameras and runs a YOLO-based defect detector not only detect print failures (spaghetti, layer shift, warping, blobbing) as reliably as the closed-source detection on Bambu Lab and Prusa printers, but also respond by adjusting printer settings, which those systems cannot do?',
   methods: [
     { label: 'Printer', text: 'Large-format Voron 2.4 with closed-loop motors' },
     { label: 'Vision', text: 'Three stereo depth cameras capturing every layer' },
@@ -95,9 +95,9 @@ const project: ProjectInfo = {
   },
   feedback: [
     {
-      from: 'Our Advisor',
-      said: 'My neutral and power was mixed causing a shortcircuit',
-      changed: 'I rewired the diagram',
+      from: `Our internship advisor`,
+      said: `My wiring diagram had the live (hot) and neutral wires swapped, which would have caused a short circuit.`,
+      changed: `I corrected the wiring diagram so the live and neutral wires go to the right terminals, and I now double-check power wiring before I finish a diagram.`,
     },
   ],
   reflection: `I have learned how to create hardware and software architecture. I had to read multiple datasheets and silkscreens to see how components would connect and how much power they would pull. This was challenging because we were modifying what

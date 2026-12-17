@@ -27,7 +27,7 @@ const project: ProjectInfo = {
   ],
   skills: ['PC building', 'Component research'],
   timeline: [],
-  mainPhoto: { shows: 'Photo: your finished PC, ideally with the side panel off', caption: 'My PC build.' },
+  // mainPhoto: { shows: 'Photo: your finished PC, ideally with the side panel off', caption: 'My PC build.' },
   photos: [],
   dates: 'Dec 2025',
   reflection: `Building my own PC taught me how to budget a system and prioritize what it needs at a minimum. I also learned how the parts work together: when the PC turns on, the BIOS (UEFI) firmware tests and starts the hardware, a check called the POST, and then loads the operating system. After that, the CPU talks to the graphics card and the SSD over high-speed connections like PCIe and SATA. I also learned how an SSD stores data: each NAND flash memory cell traps electrons in an insulated layer, pushed through a very thin barrier by a high voltage (an effect called quantum tunneling). The trapped charge stays even with the power off, and the amount of charge in each cell stands for 1s and 0s.`,

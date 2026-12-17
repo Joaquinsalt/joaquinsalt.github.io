@@ -13,7 +13,7 @@ export type Work = {
 
 export const words: Word[] = [
   { word: 'Collaborative', evidence: 'I work with my UTRGV team on 3D printer defect detection.', status: 'in progress' },
-  { word: 'Resourceful', evidence: 'I took apart medical devices to source medical-grade parts for HUNCH.', status: 'in progress' },
+  { word: 'Resourceful', evidence: `I took apart a blood pressure monitor to reuse its parts for HUNCH.`, status: 'in progress' },
   { word: 'Curious', evidence: 'I am designing an 8-bit CPU on my own to learn how computers work.', status: 'in progress' },
 ]
 

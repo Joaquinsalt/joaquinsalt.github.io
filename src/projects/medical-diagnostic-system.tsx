@@ -47,7 +47,7 @@ const project: ProjectInfo = {
     { src: nasaTesting,focus: 'center 14%', shows: 'A NASA employee typing on the system’s laptop while team members watch', caption: 'A NASA employee testing our system while our team watches.' },
     { src: brochureOutside, fit: 'contain', shows: 'Outside of the team’s VITALS trifold brochure', caption: 'Our project brochure, outside.' },
     { src: brochureInside, fit: 'contain', shows: 'Inside of the team’s VITALS trifold brochure', caption: 'Our project brochure, inside.' },
-    { shows: 'Photo: the blood pressure monitor you took apart, with its parts laid out', caption: 'Parts from the blood pressure monitor I reverse-engineered.' },
+    // { shows: 'Photo: the blood pressure monitor you took apart, with its parts laid out', caption: 'Parts from the blood pressure monitor I reverse-engineered.' },
   ],
   dates: 'Aug 2026 – Present',
   challenge: {

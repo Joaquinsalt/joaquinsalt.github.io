@@ -15,6 +15,22 @@ export type Update = {
 
 export const updates: Update[] = [
   {
+    date: `Dec 17, 2026`,
+    milestone: `Added NASA HUNCH feedback, new photos and interest pages`,
+    pages: `NASA HUNCH, UTRGV Research, AR Sandbox, EDD, Activities (archery, reading, gaming, exercise, chess), Home`,
+    evidence: `Showcase feedback; sandbox photos and video; team introduction photos; CAD drawing; new headshot`,
+    feedback: `Added visitor feedback to the HUNCH page and our plan to move the AI to a local server and a watch-sized design`,
+    next: `Start the EDD software and assemble the HUNCH system over winter break`,
+  },
+  {
+    date: `Dec 17, 2026`,
+    milestone: `Added NASA HUNCH feedback, new photos and interest pages`,
+    pages: `NASA HUNCH, UTRGV Research, AR Sandbox, EDD, Activities (archery, reading, gaming, exercise, chess), Home`,
+    evidence: `Showcase feedback; sandbox photos and video; team introduction photos; CAD drawing; new headshot`,
+    feedback: `Added visitor feedback to the HUNCH page and our plan to move the AI to a local server and a watch-sized design`,
+    next: `Start the EDD software and assemble the HUNCH system over winter break`,
+  },
+  {
     date: 'Dec 14, 2026',
     milestone: 'Checked the portfolio against the course rubric',
     pages: 'About Me and Goals, Activities, Skills, Update log (new); every project page; Contact; Resume',
