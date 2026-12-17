@@ -1,0 +1,102 @@
+/* ==========================================================================
+   VIA GLOW
+   Makes the plain CSS vias light up like the ones on the PCB traces.
+   (The trace vias and the one in the navbar already glow by themselves.)
+
+   How it works: each via gets a glow layer on top that is invisible, and only
+   its opacity is animated. Changing opacity is very cheap for the browser.
+
+   --loop   how long one repeat takes. Matches the gold pulse on that line.
+   --at     when in the loop this via lights up (when the pulse reaches it).
+
+   To give a new via the glow, add its selector to the list in step 1.
+   ========================================================================== */
+
+/* 1. The glow layer. Skills page, timelines, and the phone homepage pads. */
+.skills-via::after,
+.tl-via::after,
+.hero::after,
+.words::after,
+.about-goals > div::after,
+.featured::after {
+  content: '';
+  position: absolute;
+  border: 3px solid #ffd36b;
+  border-radius: 50%;
+  background: rgba(240, 180, 41, 0.35);
+  box-shadow: 0 0 8px 2px rgba(240, 180, 41, 0.9);
+  opacity: 0;
+  pointer-events: none;
+  animation: via-glow var(--loop, 6s) linear var(--at, 0s) infinite;
+}
+
+.skills-via::after,
+.tl-via::after {
+  inset: -3px; /* sits right over the ring */
+}
+
+/* brightest at 0%, fades out, then fades back in just before the next pulse */
+@keyframes via-glow {
+  0% { opacity: 1; }
+  14% { opacity: 0; }
+  94% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* 2. Skills page: the pulse takes 4s, and reaches the right via at 2.4s */
+.skills-via { --loop: 4s; }
+.skills-via.right { --at: 2.4s; }
+
+/* 3. Project timelines: --step and --steps are set in Project.tsx */
+.timeline .tl-via { --at: calc(6s * var(--step, 0) / var(--steps, 1)); }
+
+/* 4. Vertical lists (About page journey, Update log): top to bottom, one at a time.
+   The pattern repeats every 6 items, so new entries are covered. */
+.journey li:nth-child(6n + 2) .tl-via { --at: 1s; }
+.journey li:nth-child(6n + 3) .tl-via { --at: 2s; }
+.journey li:nth-child(6n + 4) .tl-via { --at: 3s; }
+.journey li:nth-child(6n + 5) .tl-via { --at: 4s; }
+.journey li:nth-child(6n) .tl-via { --at: 5s; }
+
+/* 5. Homepage pads only exist on phones */
+.hero::after,
+.words::after,
+.about-goals > div::after,
+.featured::after {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .hero::after,
+  .words::after,
+  .about-goals > div::after,
+  .featured::after {
+    display: block;
+    left: -31px; /* same spot as the pad in index.css */
+    top: 15px;
+    width: 13px;
+    height: 13px;
+    border-width: 2px;
+    --loop: 5s; /* same as the phone trace pulse */
+  }
+}
+
+/* when the phone pulse reaches each pad (seconds). Adjust if the page gets much longer. */
+@media (max-width: 800px) {
+  .words::after { --at: 0.4s; }
+  .about-goals > div:nth-child(1)::after { --at: 1.3s; }
+  .about-goals > div:nth-child(2)::after { --at: 3s; }
+  .featured::after { --at: 3.7s; }
+}
+
+/* 6. No glowing for people who ask their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .skills-via::after,
+  .tl-via::after,
+  .hero::after,
+  .words::after,
+  .about-goals > div::after,
+  .featured::after {
+    animation: none;
+  }
+}

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import PcbTraces from '../components/pcbTraces.tsx'
 import StatusPill from '../components/StatusPill.tsx'
@@ -182,9 +183,14 @@ export default function Project({ project: p }: { project: ProjectPage }) {
         <section>
           <h2 className="label">Timeline</h2>
           <ol className="timeline" style={{ gridTemplateColumns: `repeat(${p.timeline.length}, minmax(0, 1fr))` }}>
-            {p.timeline.map((m) => (
+            {p.timeline.map((m, i) => (
               <li key={m.when + m.what} className={m.done ? 'done' : 'planned'}>
-                <span className="tl-via" aria-hidden="true" />
+                {/* --step / --steps time the via glow (see styles/via-glow.css) */}
+                <span
+                  className="tl-via"
+                  aria-hidden="true"
+                  style={{ '--step': i, '--steps': p.timeline.length } as CSSProperties}
+                />
                 <p className="label small-label">{m.when}</p>
                 <p className="small">{m.what}</p>
                 {!m.done && <span className="pill">planned</span>}

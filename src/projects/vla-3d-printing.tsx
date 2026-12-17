@@ -5,6 +5,7 @@ import meTyping from '../assets/research-vla/working-in-lab.webp'
 import hardwareFlowchart from '../assets/research-vla/hardware-flowchart.webp'
 import teamIntroduction from '../assets/research-vla/team-introduction-1.webp'
 import seniorPresentation from '../assets/research-vla/college-senior-presentation.webp'
+import teamInLab from '../assets/research-vla/team-in-lab.webp'
 
 /* VLA-enabled 3D printing
    Page address: /research/vla-3d-printing   (the file name is the last part of the address) */
@@ -68,6 +69,7 @@ const project: ProjectInfo = {
     { src: hardwareFlowchart, fit: 'contain', shows: 'Flowchart of the printer’s hardware architecture', caption: 'The printer’s hardware architecture.' },
     { src: teamIntroduction, shows: `Joaquin’s team, in matching shirts, introducing themselves to the UTRGV externship program and Los Alamos National Laboratory`, caption: `Introducing our team to the UTRGV externship program and Los Alamos National Laboratory (LANL).` },
     { src: seniorPresentation, focus: 'center 30%', shows: `Joaquin and other students listening to a college senior explain their project`, caption: `Learning from a college senior’s project presentation.` },
+    { src: teamInLab, focus: 'center 85%', shows: `Joaquin’s team taking a group selfie in a computer lab next to stacked equipment boxes`, caption: `Our team in the lab.` },
   ],
   dates: 'Aug 2026 – Present',
   purpose:

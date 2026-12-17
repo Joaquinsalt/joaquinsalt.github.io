@@ -1,0 +1,135 @@
+/* ==========================================================================
+   SKILLS PAGE STYLES
+   Colors and fonts (--card, --line, --gold, --mono...) come from index.css.
+   ========================================================================== */
+
+.skills-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 3rem 3rem;
+}
+
+/* ---------- Trace under the title ---------- */
+.skills-trace {
+  position: relative;
+  height: 4px;
+  margin: 1.25rem 7px;
+  background: #2a4b75;
+}
+
+/* the moving gold pulse */
+.skills-trace span {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.skills-trace span::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -34px;
+  width: 34px;
+  height: 100%;
+  background: var(--gold-bright);
+  animation: skills-pulse 4s linear infinite;
+}
+
+/* the two vias */
+.skills-via {
+  position: absolute;
+  top: -5px;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.skills-via.left {
+  left: -7px;
+}
+
+.skills-via.right {
+  right: -7px;
+}
+
+@keyframes skills-pulse {
+  0% { left: -34px; }
+  60%, 100% { left: 100%; }
+}
+
+/* turns the pulse off for people who ask their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .skills-trace span::after {
+    animation: none;
+  }
+}
+
+/* ---------- Cards ---------- */
+
+/* Phones and narrow windows: 1 card per row */
+.skills-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+/* Wider screens: 2 cards per row, never more.
+   Change 900px to switch to 2 columns earlier or later. */
+@media (min-width: 900px) {
+  .skills-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.skills-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.skills-card h2 {
+  margin: 0;
+  padding: 0.7rem 1rem;
+  background: var(--nav);
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* ---------- Skill blocks ---------- */
+
+/* Every block is the same size, on every card.
+   7.5rem = narrowest a block can be (bigger number = fewer, wider blocks)
+   3.5rem = height of every block */
+.skills-card ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  grid-auto-rows: 3.5rem;
+  margin: 0 -1px -1px 0; /* tucks the outer dividers under the card edge */
+  padding: 0;
+  list-style: none;
+}
+
+.skills-card li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.5rem;
+  text-align: center;
+  line-height: 1.2;
+  /* thin divider lines, like a table */
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+
+/* smaller side padding on phones, so 2 blocks still fit per row */
+@media (max-width: 600px) {
+  .skills-page {
+    padding: 1rem 1rem 2rem;
+  }
+}

@@ -1,48 +1,39 @@
-import { Link } from 'react-router-dom'
-import PcbTraces from '../components/pcbTraces.tsx'
-import { PAGE_ELEMENTS, PAGE_TRACES } from '../traces/pageTraces.ts'
-import { allProjects } from '../data/projectData.ts'
-import type { ProjectPage } from '../data/projectData.ts'
+import { skillCards } from '../data/skillsData.ts'
+import '../styles/skills.css'
 
-/* Skills, each linked to the projects that show it.
-   Built automatically from the "skills" line in every project file, so it never needs editing. */
-
-const bySkill = new Map<string, ProjectPage[]>()
-for (const p of allProjects) {
-  for (const s of p.skills) bySkill.set(s, [...(bySkill.get(s) ?? []), p])
-}
-const skills = [...bySkill.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+/* Skills page. It only draws what's in src/data/skillsData.ts,
+   so add or remove skills there, not here. The look is in src/styles/skills.css. */
 
 export default function Skills() {
   return (
-    <div className="board">
-      <PcbTraces elements={PAGE_ELEMENTS} traces={PAGE_TRACES} />
-      <main className="project">
-        <Link to="/projects" className="back">← Projects</Link>
+    <main className="skills-page">
+      <header>
+        <p className="label">Technical skills</p>
+        <h1>Skills</h1>
+      </header>
 
-        <header className="section-head">
-          <p className="label">Technical skills</p>
-          <h1>Skills and evidence</h1>
-          <p className="subtitle">Each skill links to the work where I used it.</p>
-        </header>
+      {/* gold pulse running along a trace, with a via at each end (decoration only) */}
+      <div className="skills-trace" aria-hidden="true">
+        <span />
+        {/* the two vias (their glow is in styles/via-glow.css) */}
+        <i className="skills-via left" />
+        <i className="skills-via right" />
+      </div>
 
-        <section>
-          <div className="skill-grid">
-            {skills.map(([skill, projects]) => (
-              <div key={skill} className="card skill-card">
-                <h3>{skill}</h3>
-                <ul>
-                  {projects.map((p) => (
-                    <li key={p.path}>
-                      <Link to={p.path}>{p.code} · {p.title}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-      </main>
-    </div>
+      {/* one card for every entry in skillCards */}
+      <div className="skills-cards">
+        {skillCards.map((card) => (
+          <section key={card.title} className="skills-card">
+            <h2>{card.title}</h2>
+            {/* one block for every skill in that card */}
+            <ul>
+              {card.skills.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </main>
   )
 }
